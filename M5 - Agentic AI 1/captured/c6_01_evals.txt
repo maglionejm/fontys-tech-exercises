@@ -1,0 +1,7 @@
+PASS | How many days until my Marketing campaign plan is due?
+PASS | What is the name of my AI deadline?
+PASS | How many deadlines do I have in Marketing?
+PASS | What is due in my Chemistry course?
+PASS | Which weekday is it today?
+
+score: 5/5

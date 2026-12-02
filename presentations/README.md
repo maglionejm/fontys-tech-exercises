@@ -42,3 +42,7 @@ make decks                     # rebuilds all eight decks
 Do not create a second virtual environment inside `presentations/`; one `.venv` at the repository root serves the notebooks, the checks and the decks.
 
 Each builder regenerates its own charts and diagrams (to a temp folder) and writes the PPTX one level up. External references cited on slides (course syllabi, published papers) are attributed directly on the slides.
+
+## Agentic AI 1 and 2 (Modules 5 and 6)
+
+The twelve class decks of the two Agentic AI modules live in each module's `slides/` folder, next to the code they show. Their builders are in `src/agentic/` (`deckkit.py` adds code slides, flow diagrams, idea cards and sources slides on top of `deck_style.py`). Rebuild with `.venv/bin/python presentations/src/agentic/build_all.py`.

@@ -1,0 +1,4 @@
+no history  : I don't know your name. I don't have any information about you beyond what you've shared in this conversation, and you haven't told me your name yet.
+
+If you'd like me to use it, just tell me what you'd like to be called.
+with history: Your name is Sam, based on what you told me earlier in our conversation.

@@ -1,0 +1,4 @@
+  step 1: get_deadlines({'course': 'Artificial Intelligence'}) -> Error: Unknown course. Known: ['AI', 'Marketing']
+  step 2: get_deadlines({'course': 'AI'}) -> Agent mini-project, due 2026-12-18
+
+ANSWER: Your AI course has one deadline: the **Agent mini-project**, due **2026-12-18**.

@@ -1,0 +1,2 @@
+built by gluing text: ['Agent mini-project', 'Campaign plan', 'Doctor appointment']
+with a parameter    : []

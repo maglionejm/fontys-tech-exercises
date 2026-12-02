@@ -1,0 +1,5 @@
+turn 1: sent   25 tokens, got  44 back
+turn 2: sent   88 tokens, got 120 back
+turn 3: sent  154 tokens, got 120 back
+turn 4: sent  175 tokens, got 120 back
+next call would send: 187 tokens

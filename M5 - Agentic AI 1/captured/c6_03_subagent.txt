@@ -1,0 +1,5 @@
+  step 1: get_deadlines({'course': 'AI'}) -> Agent mini-project, due 2026-12-18
+    [rules expert starts]
+  step 1: ask_rules_expert({'question': 'For the AI mini-project, if it is submitted 3 days late, how many points are deducted? Please state the late penalty policy (per day or flat, and any cap or grace period).'}) -> A 3-day late submission loses 3 points, since the 
+
+ANSWER: Your AI mini-project (listed as the "Agent mini-project") is due on 2026-12-18, and submitting 3 days late would cost you 3 points, since late work loses one point per day with no grace period or cap. I'm assuming the Agent mini-project is the one you mean, since that's the only AI project deadline I found.

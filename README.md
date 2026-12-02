@@ -6,7 +6,7 @@
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-1E5EF3.svg)](requirements.txt)
 [![License: MIT](https://img.shields.io/badge/license-MIT-0A2540.svg)](LICENSE)
 
-A hands-on Python course for learning data analytics, machine learning, natural language processing, generative AI and harness engineering for AI agents, from zero. Five modules, fifteen notebooks, eight teaching decks, and one guiding principle: **keep it simple**. Every notebook balances short theory blocks with immediate practice, explains every technical term the first time it appears, and ends with exercises plus worked solutions.
+A hands-on Python course for learning data analytics, machine learning, natural language processing, generative AI, AI agents and building software with coding agents, from zero. Seven modules, fifteen notebooks, twenty teaching decks, and one guiding principle: **keep it simple**. Every notebook balances short theory blocks with immediate practice, explains every technical term the first time it appears, and ends with exercises plus worked solutions.
 
 Everything runs **in Google Colab with one click** or **locally**. No accounts, no API keys, no configuration files. All datasets load automatically from public sources.
 
@@ -82,7 +82,15 @@ The final project of the Generative AI module is a paper, not a notebook: 1,500 
 | One-page guidelines | [`guidelines.pdf`](M4%20-%20Generative%20AI/guidelines.pdf) | the same, on one A4 page |
 | Paper template | [`paper-template.docx`](M4%20-%20Generative%20AI/paper-template.docx) ([Markdown](M4%20-%20Generative%20AI/paper-template.md)) | the five headings, the reference list and the appendix, preformatted at 12 pt and 1.5 spacing |
 
-### M5 - Harness Engineering
+### M5 - Agentic AI 1
+
+From a single model call to an agent, in six classes, for beginners. One running example, StudyBuddy (a study assistant), gains one ability per class: a role, tools, the agent loop, memory and a searchable course guide, guardrails with a human in charge, and an eval. Each class is one deck in [`slides/`](M5%20-%20Agentic%20AI%201/slides/) with a theory chapter and a practice chapter, and every piece of code on a slide is a runnable file in [`examples/`](M5%20-%20Agentic%20AI%201/examples/). Needs an Anthropic API key in the environment. See the [module README](M5%20-%20Agentic%20AI%201/README.md).
+
+### M6 - Agentic AI 2
+
+Building real software by directing a coding agent ("vibe coding", done responsibly), in six practical classes. Students build and ship one product, a Deadline Tracker: a first script from one prompt, a spec and project memory, tests that catch the bug the agent missed, a web page with one AI feature, their own skill, MCP server, hook and reviewer subagent, and finally GitHub with automatic checks and a security review. Decks in [`slides/`](M6%20-%20Agentic%20AI%202/slides/), the finished project in [`deadline-tracker/`](M6%20-%20Agentic%20AI%202/deadline-tracker/). See the [module README](M6%20-%20Agentic%20AI%202/README.md).
+
+### M5 - Harness Engineering (advanced, optional)
 
 From prompt engineering to harness engineering: what sits around a model to make it an agent, and how to build it, on real components only. Notebooks 01 and 02 use the raw Anthropic SDK; notebooks 03 and 04 use the module's readable [`harness/`](M5%20-%20Harness%20Engineering/) package; two labs in [`lab/`](M5%20-%20Harness%20Engineering/lab/) run inside Claude Code. The module needs an Anthropic API key in a git-ignored `.env` (see the [module README](M5%20-%20Harness%20Engineering/README.md)). Four decks accompany the module in [`presentations/`](presentations/).
 
@@ -93,7 +101,7 @@ From prompt engineering to harness engineering: what sits around a model to make
 | 3 | [Building a harness](M5%20-%20Harness%20Engineering/03-building-a-harness.ipynb) | The `harness/` package: the agent loop and its stop conditions, hooks and permissions on real behaviour, the five workflow patterns, an eval suite over three harness configurations with trap cases, traces and the bill, evals in CI | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/maglionejm/fontys-tech-exercises/blob/main/M5%20-%20Harness%20Engineering/03-building-a-harness.ipynb) |
 | 4 | [Sub-agents, teams and the discipline](M5%20-%20Harness%20Engineering/04-sub-agents-teams-and-the-discipline.ipynb) | A lead that delegates to fresh workers versus a solo agent, orchestrator versus lead, a task board with a team of agents, handoffs, the failure modes measured on real usage, and the working discipline; plus the Claude Code lab on subagents, agent teams, hooks and permissions | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/maglionejm/fontys-tech-exercises/blob/main/M5%20-%20Harness%20Engineering/04-sub-agents-teams-and-the-discipline.ipynb) |
 
-Recommended order: M1, then M2, then M3, each top to bottom. M1 notebook 1, all of M2 and most of M3 use the same Titanic dataset, so concepts carry over naturally. The M3 project assumes M2; the M4 paper closes the Generative AI module. M5 stands alone and can be taken after M2.
+Recommended order: M1, then M2, then M3, each top to bottom. M1 notebook 1, all of M2 and most of M3 use the same Titanic dataset, so concepts carry over naturally. The M3 project assumes M2; the M4 paper closes the Generative AI module. M5 (Agentic AI 1) and M6 (Agentic AI 2) are taken in order after M4. Harness Engineering goes deeper into the same ideas and can follow M5.
 
 ## Teaching decks
 
@@ -145,8 +153,10 @@ fontys-tech-exercises/
 ├── M3 - ML Architectures and Deployment/  3 notebooks
 ├── M3 - Natural Language Processing/      final project 1: starter notebook, guidelines.pdf, data/
 ├── M4 - Generative AI/                    1 notebook (RAG basics) + final project 2: the paper brief, guidelines.pdf, paper template
-├── M5 - Harness Engineering/              4 notebooks, 2 Claude Code labs, harness/ package, evals/, tests/
-├── presentations/                         8 generated decks (M2, M5) + builders (src/)
+├── M5 - Agentic AI 1/                     6 class decks (slides/), 26 runnable examples, captured outputs
+├── M6 - Agentic AI 2/                     6 class decks (slides/), examples per class, the deadline-tracker project
+├── M5 - Harness Engineering/              advanced: 4 notebooks, 2 Claude Code labs, harness/ package, evals/, tests/
+├── presentations/                         8 generated decks (M2, Harness Engineering) + all deck builders (src/)
 ├── docs/                                  the course site (GitHub Pages)
 ├── scripts/                               maintainer checks: notebook format, outputs, secrets, execution
 ├── .github/                               CI, notebook execution, Pages deploy, templates, CODEOWNERS, Dependabot

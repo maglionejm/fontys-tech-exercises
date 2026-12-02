@@ -26,6 +26,8 @@ outputs/
 .claude/
 # ... except the Module 5 lab project, which ships its Claude Code configuration on purpose
 !M5 - Harness Engineering/lab/.claude/
+# ... and the Module 6 project, where the Claude Code configuration is the lesson
+!M6 - Agentic AI 2/deadline-tracker/.claude/
 **/.claude/settings.local.json
 M5 - Harness Engineering/lab/**/*.log
 
@@ -42,3 +44,10 @@ dist/
 
 # Gradio cache written next to the M2 deployment notebook
 .gradio/
+
+# Instructor-only material (class run guide): stays on the lecturer's machine
+instructor/
+
+# Data the Module 5 and 6 examples write while running
+notes.json
+deadlines.json

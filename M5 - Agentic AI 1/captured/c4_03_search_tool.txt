@@ -1,0 +1,5 @@
+  step 1: search_course_guide({'query': 'resit mark capped'}) -> [resit] Students may resit one assignment per modu
+  step 1: search_course_guide({'query': 'resit assessment grading'}) -> [resit] Students may resit one assignment per modu
+You will receive **8.0**, not 9. The course guide caps resit marks at 8.0, so a raw resit mark of 9 is reduced to 8.0.
+
+[resit]

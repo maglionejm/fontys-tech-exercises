@@ -1,0 +1,4 @@
+An AI agent is a system that can autonomously perceive its environment, make decisions, and take actions over multiple steps to accomplish a goal on behalf of a user.
+tokens in : 24
+tokens out: 54
+stopped because: end_turn

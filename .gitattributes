@@ -11,4 +11,4 @@
 *.woff2 binary
 
 # Generated decks and notebook outputs dominate diffs; hide them by default on GitHub.
-presentations/*.pptx linguist-generated=true
+**/slides/*.pptx linguist-generated=true

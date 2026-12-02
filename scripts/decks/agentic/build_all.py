@@ -1,4 +1,4 @@
-"""Rebuild the twelve Agentic AI decks into each module's slides/ folder:  .venv/bin/python presentations/src/agentic/build_all.py
+"""Rebuild the twelve Agentic AI decks into each module's slides/ folder:  .venv/bin/python scripts/decks/agentic/build_all.py
 With AGENTIC_INSTRUCTOR=1 it writes copies with speaker notes into the git-ignored instructor/ folder instead."""
 import sys
 from pathlib import Path

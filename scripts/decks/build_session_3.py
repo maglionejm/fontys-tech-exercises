@@ -951,7 +951,7 @@ ds.close_slide(
         "Practice now: notebook 02-model-selection in Colab.",
     ])
 
-out = "../m2-session-3-model-selection-and-evaluation.pptx"
+out = "../../M2 - Machine Learning/slides/m2-session-3-model-selection-and-evaluation.pptx"
 ds.save_deck(prs, out, "M2 Session 3 - Model Selection and Evaluation")
 print("Slides:", len(prs.slides._sldIdLst))
 print("Saved:", os.path.abspath(out))

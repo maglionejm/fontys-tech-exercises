@@ -1159,7 +1159,7 @@ if __name__ == "__main__":
     make_exits_fig()
     make_scoreboard_fig()
     deck = slides()
-    out = "../m5-session-3-building-a-harness.pptx"
+    out = "../../M5 - Harness Engineering/slides/m5-session-3-building-a-harness.pptx"
     ds.save_deck(deck, out, FOOTER, author="M5 Harness Engineering course")
     print("Slides:", len(deck.slides._sldIdLst))
     print("Saved:", os.path.abspath(out))

@@ -1138,7 +1138,7 @@ ds.close_slide(
         "01-data-prep-and-feature-engineering in Colab",
     ])
 
-out = "../m2-session-2-data-prep-and-feature-engineering.pptx"
+out = "../../M2 - Machine Learning/slides/m2-session-2-data-prep-and-feature-engineering.pptx"
 ds.save_deck(prs, out, "M2 Session 2 - Data Prep and Feature Engineering")
 print(f"Slides: {len(prs.slides)}")
 print(f"Saved: {os.path.abspath(out)}")

@@ -1129,7 +1129,7 @@ if __name__ == "__main__":
     make_session_growth_fig()
     make_compaction_fig()
     prs = slides()
-    out = "../m5-session-2-models-context-tools-and-skills.pptx"
+    out = "../../M5 - Harness Engineering/slides/m5-session-2-models-context-tools-and-skills.pptx"
     ds.save_deck(prs, out, "M5 Session 2 - Models, Context, Tools and Skills", author="M5 Harness Engineering course")
     print("Slides:", len(prs.slides._sldIdLst))
     print("Saved:", os.path.abspath(out))

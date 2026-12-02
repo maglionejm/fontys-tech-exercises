@@ -1105,7 +1105,7 @@ if __name__ == "__main__":
     make_trace_fig()
     make_tokens_fig()
     prs = slides()
-    out = "../m5-session-1-from-prompts-to-harnesses.pptx"
+    out = "../../M5 - Harness Engineering/slides/m5-session-1-from-prompts-to-harnesses.pptx"
     ds.save_deck(prs, out, "M5 Session 1 - From Prompts to Harnesses", author="M5 Harness Engineering course")
     print("Slides:", len(prs.slides._sldIdLst))
     print("Saved:", os.path.abspath(out))

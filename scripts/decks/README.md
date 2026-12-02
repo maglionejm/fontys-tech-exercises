@@ -8,7 +8,7 @@ Every teaching deck in this repository is generated from Python. The decks thems
 | Harness Engineering, 4 sessions | `M5 - Harness Engineering/slides/` | `build_m5_session_1.py` to `build_m5_session_4.py` |
 | Agentic AI 1 and 2, 12 classes | `M5 - Agentic AI 1/slides/`, `M6 - Agentic AI 2/slides/` | `agentic/build_all.py` |
 
-`deck_style.py` is the white-and-blue design system of the M2 and Harness Engineering decks. `agentic/deckkit.py` is the design system of the Agentic AI decks: a dark editorial look with a chapter tracker, and builders for agenda, statistics, timeline, ladder, two-by-two, case, sources, code and embedded-video slides. `shared_figs.py` holds charts used by more than one M2 deck.
+`deck_style.py` is the white-and-blue design system of the M2 and Harness Engineering decks. `agentic/deckkit.py` is the design system of the Agentic AI decks: a dark editorial look in Arial with a chapter tracker, and builders for agenda, statistics, timeline, ladder, two-by-two, case, sources, code and embedded-video slides. `shared_figs.py` holds charts used by more than one M2 deck.
 
 ## Rebuilding
 

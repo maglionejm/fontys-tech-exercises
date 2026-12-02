@@ -1,6 +1,6 @@
 """Design system and slide builders for the Agentic AI decks (Modules 5 and 6).
 
-A dark editorial look: serif headlines, one electric accent, large numbers, and a chapter
+A dark editorial look: bold Arial headlines, one electric accent, large numbers, and a chapter
 tracker on every slide. Code shown on slides is read from the runnable files in each module's
 examples folder, and output boxes from the captured/ folder.
 """
@@ -42,7 +42,7 @@ SUN = _rgb("FFD166")       # yellow: highlights, callouts
 MINT = _rgb("5ED6A8")      # green: positives, comments in code
 CODE_BG = _rgb("080B14")
 WHITE = _rgb("FFFFFF")
-SERIF, SANS, MONO = "Georgia", "Arial", "Courier New"
+HEAD, SANS, MONO = "Arial", "Arial", "Courier New"  # headlines and body in Arial; code stays monospaced
 ORG = {"Anthropic": _rgb("D97757"), "OpenAI": _rgb("9BA7C0"), "Google": _rgb("5B8CFF"),
        "AWS": _rgb("FFB347"), "Microsoft": _rgb("5ED6A8")}
 
@@ -85,7 +85,7 @@ def _box(slide, x, y, w, h, wrap=True, anchor=None):
 
 
 def _para(tf, text, size, color=TEXT, bold=False, first=False, align=PP_ALIGN.LEFT, after=6,
-          font=SANS, italic=False, spacing=None):
+          font=SANS, italic=False, spacing=None, heading=False):
     p = tf.paragraphs[0] if first else tf.add_paragraph()
     p.alignment = align
     p.space_after = Pt(after)
@@ -96,7 +96,8 @@ def _para(tf, text, size, color=TEXT, bold=False, first=False, align=PP_ALIGN.LE
     run = p.add_run()
     run.text = text
     f = run.font
-    f.name, f.size, f.bold, f.italic = font, Pt(size), bold, italic
+    kw_head = heading and size >= 14  # headlines are set bold
+    f.name, f.size, f.bold, f.italic = font, Pt(size), bold or kw_head, italic
     f.color.rgb = color
     return p
 
@@ -223,7 +224,7 @@ class Deck:
         if kicker:
             _text(s, MARGIN, Inches(0.86), CONTENT_W, Inches(0.28), kicker.upper(), 10.5, ACCENT, bold=True)
         size = 28 if len(title) <= 56 else 24 if len(title) <= 70 else 21
-        _text(s, MARGIN, Inches(1.12), CONTENT_W, Inches(0.8), title, size, WHITE, font=SERIF)
+        _text(s, MARGIN, Inches(1.12), CONTENT_W, Inches(0.8), title, size, WHITE, heading=True)
         return TOP
 
     def _note(self, s, text, y=None):
@@ -264,10 +265,10 @@ class Deck:
         s = self._slide()
         _rect(s, 0, 0, Inches(0.22), SLIDE_H, ACCENT)
         number = kicker.split("Class ")[-1].split(" ")[0] if "Class " in kicker else ""
-        _text(s, Inches(8.6), Inches(0.5), Inches(4.3), Inches(4.6), number.zfill(2), 240, PANEL2, bold=True, font=SERIF,
+        _text(s, Inches(8.6), Inches(0.5), Inches(4.3), Inches(4.6), number.zfill(2), 240, PANEL2, bold=True, heading=True,
               align=PP_ALIGN.RIGHT)
         _text(s, Inches(1.0), Inches(1.55), Inches(9), Inches(0.35), kicker.upper(), 13, ACCENT, bold=True)
-        _text(s, Inches(1.0), Inches(2.05), Inches(9.6), Inches(2.4), title, 50 if len(title) <= 30 else 42, WHITE, font=SERIF,
+        _text(s, Inches(1.0), Inches(2.05), Inches(9.6), Inches(2.4), title, 50 if len(title) <= 30 else 42, WHITE, heading=True,
               spacing=0.95)
         _rect(s, Inches(1.0), Inches(4.75), Inches(1.2), Inches(0.05), SUN)
         _text(s, Inches(1.0), Inches(4.95), Inches(8.6), Inches(1.2), subtitle, 17, MUTED)
@@ -284,7 +285,7 @@ class Deck:
             y = TOP + Inches(0.1) + i * (row_h + Inches(0.1))
             _rect(s, MARGIN, y, CONTENT_W, row_h, PANEL)
             _rect(s, MARGIN, y, Inches(0.08), row_h, (ACCENT, MINT, SUN, HOT)[i % 4])
-            _text(s, MARGIN + Inches(0.35), y, Inches(1.3), row_h, f"{i + 1:02d}", 40, WHITE, font=SERIF, anchor=MSO_ANCHOR.MIDDLE)
+            _text(s, MARGIN + Inches(0.35), y, Inches(1.3), row_h, f"{i + 1:02d}", 40, WHITE, heading=True, anchor=MSO_ANCHOR.MIDDLE)
             _text(s, MARGIN + Inches(1.7), y + Inches(0.16), Inches(8.2), Inches(0.4), name, 19, WHITE, bold=True)
             _text(s, MARGIN + Inches(1.7), y + Inches(0.55), Inches(8.4), Inches(0.4), desc, 13, MUTED)
             _text(s, MARGIN + CONTENT_W - Inches(2.0), y, Inches(1.75), row_h, f"{mins} min", 15, MUTED, align=PP_ALIGN.RIGHT,
@@ -297,8 +298,8 @@ class Deck:
         s = self._slide()
         color = (ACCENT, MINT, SUN, HOT)[(self.current - 1) % 4]
         _rect(s, 0, 0, Inches(0.22), SLIDE_H, color)
-        _text(s, Inches(0.95), Inches(0.9), Inches(5), Inches(2.6), f"{self.current:02d}", 150, color, bold=True, font=SERIF)
-        _text(s, Inches(1.0), Inches(3.75), Inches(7.6), Inches(1.6), title, 38, WHITE, font=SERIF, spacing=0.95)
+        _text(s, Inches(0.95), Inches(0.9), Inches(5), Inches(2.6), f"{self.current:02d}", 150, color, bold=True, heading=True)
+        _text(s, Inches(1.0), Inches(3.75), Inches(7.6), Inches(1.6), title, 38, WHITE, heading=True, spacing=0.95)
         if subtitle:
             _text(s, Inches(1.0), Inches(5.45), Inches(7.4), Inches(0.9), subtitle, 16, MUTED)
         x = Inches(9.3)
@@ -315,12 +316,12 @@ class Deck:
         s = self._slide()
         _rect(s, 0, 0, Inches(0.22), SLIDE_H, SUN)
         _text(s, Inches(1.0), Inches(0.9), Inches(8), Inches(0.3), "KEY TAKEAWAYS", 11, SUN, bold=True)
-        _text(s, Inches(1.0), Inches(1.25), Inches(11.3), Inches(1.0), title, 36, WHITE, font=SERIF)
+        _text(s, Inches(1.0), Inches(1.25), Inches(11.3), Inches(1.0), title, 36, WHITE, heading=True)
         last = lines[-1] if lines[-1].lower().startswith(("next class", "module 6")) else None
         body = lines[:-1] if last else lines
         for i, line in enumerate(body):
             y = Inches(2.55) + i * Inches(0.82)
-            _text(s, Inches(1.0), y, Inches(0.8), Inches(0.6), f"{i + 1:02d}", 22, SUN, font=SERIF, anchor=MSO_ANCHOR.MIDDLE)
+            _text(s, Inches(1.0), y, Inches(0.8), Inches(0.6), f"{i + 1:02d}", 22, SUN, heading=True, anchor=MSO_ANCHOR.MIDDLE)
             _text(s, Inches(1.85), y, Inches(10.4), Inches(0.6), line, 17, TEXT, anchor=MSO_ANCHOR.MIDDLE)
             _rect(s, Inches(1.0), y + Inches(0.7), Inches(11.3), Inches(0.012), LINE)
         if last:
@@ -331,8 +332,8 @@ class Deck:
     def quote(self, text, who):
         s = self._slide()
         self._header(s, "", "")
-        _text(s, Inches(0.9), Inches(1.0), Inches(2), Inches(2), "“", 160, ACCENT, font=SERIF)
-        _text(s, Inches(1.6), Inches(2.3), Inches(10.4), Inches(2.9), text, 32 if len(text) < 110 else 25, WHITE, font=SERIF,
+        _text(s, Inches(0.9), Inches(1.0), Inches(2), Inches(2), "“", 160, ACCENT, heading=True)
+        _text(s, Inches(1.6), Inches(2.3), Inches(10.4), Inches(2.9), text, 32 if len(text) < 110 else 25, WHITE, heading=True,
               italic=True, spacing=1.05)
         _rect(s, Inches(1.6), Inches(5.45), Inches(0.9), Inches(0.04), SUN)
         _text(s, Inches(1.6), Inches(5.6), Inches(10.4), Inches(0.8), who, 14, MUTED)
@@ -411,7 +412,7 @@ class Deck:
             _rect(s, x, y, w, h, PANEL)
             _rect(s, x, y, w, Inches(0.07), colors[i % 5])
             _text(s, x + Inches(0.28), y + Inches(0.25), w - Inches(0.5), Inches(1.0), str(tag).zfill(2) if str(tag).isdigit() else tag,
-                  44, colors[i % 5], font=SERIF)
+                  44, colors[i % 5], heading=True)
             _text(s, x + Inches(0.28), y + Inches(1.35), w - Inches(0.5), Inches(0.9), head, 18 if n <= 3 else 15.5, WHITE, bold=True)
             _text(s, x + Inches(0.28), y + Inches(2.2 if n <= 3 else 2.1), w - Inches(0.5), h - Inches(2.3), text, 13.5 if n <= 3 else 12, MUTED)
         if note:
@@ -431,7 +432,7 @@ class Deck:
             x = MARGIN + i * (w + gap)
             _rect(s, x, y, w, h, PANEL)
             size = 66 if len(number) <= 5 else 52 if len(number) <= 8 else 40
-            _text(s, x + Inches(0.3), y + Inches(0.3), w - Inches(0.5), Inches(1.5), number, size, colors[i % 4], font=SERIF,
+            _text(s, x + Inches(0.3), y + Inches(0.3), w - Inches(0.5), Inches(1.5), number, size, colors[i % 4], heading=True,
                   anchor=MSO_ANCHOR.BOTTOM)
             _rect(s, x + Inches(0.3), y + Inches(1.95), Inches(0.7), Inches(0.04), colors[i % 4])
             _text(s, x + Inches(0.3), y + Inches(2.1), w - Inches(0.55), Inches(1.2), label, 14, TEXT)
@@ -453,7 +454,7 @@ class Deck:
             x = MARGIN + i * w
             last = i == n - 1
             color = SUN if last else ACCENT
-            _text(s, x, y + Inches(0.1), w - Inches(0.15), Inches(0.8), when, 27, color, font=SERIF, anchor=MSO_ANCHOR.BOTTOM)
+            _text(s, x, y + Inches(0.1), w - Inches(0.15), Inches(0.8), when, 27, color, heading=True, anchor=MSO_ANCHOR.BOTTOM)
             dot = s.shapes.add_shape(MSO_SHAPE.OVAL, int(x), int(line_y - Inches(0.08)), int(Inches(0.19)), int(Inches(0.19)))
             _fill(dot, color)
             _text(s, x, line_y + Inches(0.3), w - Inches(0.2), Inches(0.7), head, 15.5 if n <= 5 else 14.5, WHITE, bold=True)
@@ -478,7 +479,7 @@ class Deck:
             _rect(s, x, base - h, w, h, PANEL2 if on else PANEL)
             _rect(s, x, base - h, w, Inches(0.07), SUN if on else ACCENT)
             _text(s, x + Inches(0.2), base - h + Inches(0.2), w - Inches(0.35), Inches(0.5), f"{i + 1:02d}", 20, SUN if on else ACCENT,
-                  font=SERIF)
+                  heading=True)
             _text(s, x + Inches(0.2), base - h + Inches(0.68), w - Inches(0.35), Inches(0.5), name, 14.5, WHITE, bold=True)
             _text(s, x + Inches(0.2), base - h + Inches(1.1), w - Inches(0.35), h - Inches(1.15), text, 12.5 if n <= 3 else 11.5, MUTED)
         if note:
@@ -525,7 +526,7 @@ class Deck:
             x = MARGIN + i * (w + gap)
             _rect(s, x, y, w, h, PANEL)
             _text(s, x + Inches(0.28), y + Inches(0.22), w - Inches(0.5), Inches(0.3), who.upper(), 9.5, HOT, bold=True)
-            _text(s, x + Inches(0.28), y + Inches(0.55), w - Inches(0.5), Inches(1.0), headline, 19, WHITE, font=SERIF)
+            _text(s, x + Inches(0.28), y + Inches(0.55), w - Inches(0.5), Inches(1.0), headline, 19, WHITE, heading=True)
             _text(s, x + Inches(0.28), y + Inches(1.62), w - Inches(0.5), Inches(1.4), what, 12, MUTED)
             _rect(s, x, y + h - Inches(0.95), w, Inches(0.95), PANEL2)
             _text(s, x + Inches(0.28), y + h - Inches(0.9), w - Inches(0.5), Inches(0.25), "LESSON", 8.5, SUN, bold=True)
@@ -548,7 +549,7 @@ class Deck:
             _rect(s, x, y, w, h, PANEL)
             _rect(s, x, y, w, Inches(0.07), color)
             _text(s, x + Inches(0.2), y + Inches(0.22), w - Inches(0.35), Inches(0.3), org.upper(), 10.5, color, bold=True)
-            _text(s, x + Inches(0.2), y + Inches(0.58), w - Inches(0.35), Inches(1.0), doc, 14, WHITE, font=SERIF)
+            _text(s, x + Inches(0.2), y + Inches(0.58), w - Inches(0.35), Inches(1.0), doc, 14, WHITE, heading=True)
             _text(s, x + Inches(0.2), y + Inches(1.62), w - Inches(0.35), Inches(0.25), year.upper(), 8.5, MUTED, bold=True)
             _rect(s, x + Inches(0.2), y + Inches(1.95), Inches(0.5), Inches(0.03), color)
             _text(s, x + Inches(0.2), y + Inches(2.1), w - Inches(0.35), h - Inches(2.15), take, 11.5, TEXT)
@@ -718,7 +719,7 @@ class Deck:
         _rect(s, rx, y, Inches(0.07), Inches(1.2), HOT)
         _text(s, rx + Inches(0.28), y + Inches(0.15), rw - Inches(0.4), Inches(0.25), "TIME" if minutes else "WHEN", 9.5, HOT, bold=True)
         _text(s, rx + Inches(0.28), y + Inches(0.42), rw - Inches(0.4), Inches(0.7), f"{minutes} minutes" if minutes else "Before the next module",
-              28 if minutes else 18, WHITE, font=SERIF)
+              28 if minutes else 18, WHITE, heading=True)
         _text(s, rx, y + Inches(1.45), rw, Inches(0.25), "YOU ARE DONE WHEN", 9.5, MINT, bold=True)
         _text(s, rx, y + Inches(1.75), rw, Inches(1.4), done_when, 12.5, TEXT)
         if hint:

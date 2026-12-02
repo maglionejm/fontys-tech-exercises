@@ -726,3 +726,33 @@ class Deck:
             _text(s, rx, y + Inches(3.3), rw, Inches(0.25), "HINT", 9.5, SUN, bold=True)
             _text(s, rx, y + Inches(3.6), rw, Inches(1.1), hint, 12.5, MUTED)
         return self._say(s, say)
+
+
+def _part(self, title, kind, path, does, numbers, minutes, kicker="Required part of this class", note=None, say=None):
+    """A notebook or lab that belongs to the class: what you do in it, and the numbers it produces.
+    numbers: [(number, label)]."""
+    s = self._slide()
+    y = self._header(s, kicker, title)
+    lw = Inches(7.2)
+    h = Inches(4.0)
+    _rect(s, MARGIN, y, lw, h, PANEL)
+    _rect(s, MARGIN, y, Inches(0.07), h, MINT)
+    _text(s, MARGIN + Inches(0.35), y + Inches(0.25), lw - Inches(0.6), Inches(0.3), f"{kind.upper()}  -  ABOUT {minutes} MINUTES", 10, MINT,
+          bold=True)
+    _text(s, MARGIN + Inches(0.35), y + Inches(0.6), lw - Inches(0.6), Inches(0.35), path, 10.5, MUTED, font=MONO)
+    _bullets(s, MARGIN + Inches(0.35), y + Inches(1.15), lw - Inches(0.7), h - Inches(1.3), does, size=14, mark=MINT, after=9)
+    rx = MARGIN + lw + Inches(0.3)
+    rw = CONTENT_W - lw - Inches(0.3)
+    th = int((h - Inches(0.2) * (len(numbers) - 1)) / len(numbers))
+    colors = (ACCENT, SUN, HOT)
+    for i, (number, label) in enumerate(numbers):
+        ty = y + i * (th + Inches(0.2))
+        _rect(s, rx, ty, rw, th, PANEL)
+        _text(s, rx + Inches(0.25), ty, Inches(2.0), th, number, 30 if len(number) <= 6 else 22, colors[i % 3], heading=True,
+              anchor=MSO_ANCHOR.MIDDLE)
+        _text(s, rx + Inches(2.3), ty, rw - Inches(2.45), th, label, 12, TEXT, anchor=MSO_ANCHOR.MIDDLE)
+    self._note(s, note or "Numbers are from the recorded run in the notebook; a live run costs a little and varies.", y + h + Inches(0.22))
+    return self._say(s, say)
+
+
+Deck.part = _part

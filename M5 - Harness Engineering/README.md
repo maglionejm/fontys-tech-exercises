@@ -1,5 +1,7 @@
 # M5 - Harness Engineering
 
+> **Part of M5 and M6.** This folder is no longer a module of its own. Its four notebooks are required parts of *M5 - Agentic AI 1* (notebook 01 with class 3, 02 with class 4, 03 with class 5, 04 with class 6), and its two labs are required parts of *M6 - Agentic AI 2*, class 5. The folder keeps its name so that existing links and Colab badges keep working.
+
 Four sessions on the shift from **prompt engineering** (choosing the words you send a model) to **harness engineering** (designing everything around the model that makes it a reliable agent: the loop, tools, context management, skills, guardrails, orchestration and evals).
 
 Everything in this module is real. The agents run on **Claude models through the official Anthropic SDK**, the labs use **Claude Code** itself, skills follow the **Agent Skills** standard, tools are plugged in over **MCP**, and the eval suite runs in **GitHub Actions**. There is no simulated model anywhere: every number a notebook prints came from a real call, and every answer an agent gives can be checked by opening the file it cites.
@@ -37,7 +39,7 @@ The agents work on **this repository**. Their two tools, `list_files` and `read_
 | 03 | [Building a harness](03-building-a-harness.ipynb) | - |
 | 04 | [Sub-agents, teams and the discipline](04-sub-agents-teams-and-the-discipline.ipynb) | [Subagents, teams, hooks and permissions in Claude Code](lab/04-lab-claude-code-subagents-and-teams.md) |
 
-Four decks accompany the sessions in [`slides/`](slides/).
+The slides for this material are part of the class decks of [M5 - Agentic AI 1](../M5%20-%20Agentic%20AI%201/slides/) and [M6 - Agentic AI 2](../M6%20-%20Agentic%20AI%202/slides/).
 
 ## Key concepts across the module
 

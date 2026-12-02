@@ -13,6 +13,17 @@ Each class is one deck in `slides/`, in four chapters with an agenda: the big pi
 | 5 Plans, structure, guardrails | `M5-class-5-plans-structure-guardrails.pptx` | `c5_01` to `c5_04` |
 | 6 Evals and teams of agents | `M5-class-6-evals-and-teams.pptx` | `c6_01` to `c6_04` |
 
+## Notebooks that belong to the classes
+
+From class 3 on, each class includes one notebook that shows the same idea at full depth on real models. They live in [`../M5 - Harness Engineering/`](../M5%20-%20Harness%20Engineering/) (the folder keeps its old name so links keep working).
+
+| Class | Notebook |
+|---|---|
+| 3 The agent loop | [01 From prompts to harnesses](../M5%20-%20Harness%20Engineering/01-from-prompts-to-harnesses.ipynb) |
+| 4 Context, memory, knowledge | [02 Models, context, tools and skills](../M5%20-%20Harness%20Engineering/02-models-context-tools-and-skills.ipynb) |
+| 5 Plans, structure, guardrails | [03 Building a harness](../M5%20-%20Harness%20Engineering/03-building-a-harness.ipynb) |
+| 6 Evals and teams of agents | [04 Sub-agents, teams and the discipline](../M5%20-%20Harness%20Engineering/04-sub-agents-teams-and-the-discipline.ipynb) |
+
 ## Running the code
 
 ```bash

@@ -16,6 +16,7 @@ All notable changes to this repository. Dates are in ISO format. The project doe
 - `scripts/check_notebooks.py` (format, outputs, secret patterns) and `scripts/run_notebooks.sh` (execute every notebook in a clean kernel).
 
 ### Changed
+- Harness Engineering merged into Modules 5 and 6: its four notebooks are required parts of M5 classes 3 to 6 and its two Claude Code labs of M6 class 5; its four decks are retired and their content (agent = model + harness, the harness effect, guardrail checkpoints, the enforcement gap, multi-agent shapes and failure modes, model tiers, skill loading) now lives in the class decks. The folder keeps its name so existing links and Colab badges keep working. Sixteen decks remain, 341 slides in the twelve Agentic AI decks.
 - Agentic AI decks (Modules 5 and 6) redesigned and enriched: a dark editorial design system, an agenda and chapter tracker, four chapters per class, and a new opening chapter in every deck with sourced statistics, timelines, real incidents, decision matrices and, in eight decks, an embedded YouTube video. 322 slides in total.
 - Repository layout simplified: every module keeps its own decks in a `slides/` folder (the M2 and Harness Engineering decks moved out of `presentations/`), the deck builders moved to `scripts/decks/`, and the top-level `presentations/` folder is gone. Each module folder now has a `README.md`. `make decks` rebuilds all twenty decks.
 - README rewritten: learning outcomes, start-here paths, site link, badges and the complete repository layout.

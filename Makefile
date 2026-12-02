@@ -4,7 +4,7 @@
 #   make setup           create .venv with runtime + maintainer tooling
 #   make check           fast checks: notebook format/outputs/secrets + lint + harness unit tests
 #   make test-notebooks  execute every notebook top to bottom (slow, ~10 min)
-#   make decks           regenerate all twenty PowerPoint decks into each module's slides/ folder
+#   make decks           regenerate all sixteen PowerPoint decks into each module's slides/ folder
 #   make site            preview the GitHub Pages site on http://localhost:8000
 #   make clean           remove generated outputs and caches
 
@@ -41,7 +41,6 @@ test-notebooks: setup
 
 decks: setup
 	cd scripts/decks && for n in 1 2 3 4; do ../../$(BIN)/python build_session_$$n.py; done
-	cd scripts/decks && for n in 1 2 3 4; do ../../$(BIN)/python build_m5_session_$$n.py; done
 	$(BIN)/python scripts/decks/agentic/build_all.py
 
 site:

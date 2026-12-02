@@ -13,6 +13,15 @@ Each class is one deck in `slides/`, in four chapters with an agenda: the big pi
 | 5 Extending your coding agent | `M6-class-5-extending-your-agent.pptx` | `deadline-tracker/.claude/`, `mcp_server.py`, `.mcp.json` |
 | 6 Ship it safely | `M6-class-6-ship-it-safely.pptx` | `examples/class6/`, `.github/workflows/tests.yml` |
 
+## Labs that belong to class 5
+
+Two guided labs run inside Claude Code on a small ready-made project. They live in [`../M5 - Harness Engineering/lab/`](../M5%20-%20Harness%20Engineering/lab/) (the folder keeps its old name so links keep working).
+
+| Lab | Guide |
+|---|---|
+| Skills and MCP | [02-lab-claude-code-skills-and-mcp.md](../M5%20-%20Harness%20Engineering/lab/02-lab-claude-code-skills-and-mcp.md) |
+| Subagents, hooks and permissions | [04-lab-claude-code-subagents-and-teams.md](../M5%20-%20Harness%20Engineering/lab/04-lab-claude-code-subagents-and-teams.md) |
+
 ## Running the code
 
 ```bash

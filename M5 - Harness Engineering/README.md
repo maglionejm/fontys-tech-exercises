@@ -37,7 +37,7 @@ The agents work on **this repository**. Their two tools, `list_files` and `read_
 | 03 | [Building a harness](03-building-a-harness.ipynb) | - |
 | 04 | [Sub-agents, teams and the discipline](04-sub-agents-teams-and-the-discipline.ipynb) | [Subagents, teams, hooks and permissions in Claude Code](lab/04-lab-claude-code-subagents-and-teams.md) |
 
-Four decks accompany the sessions in [`../presentations/`](../presentations/).
+Four decks accompany the sessions in [`slides/`](slides/).
 
 ## Key concepts across the module
 

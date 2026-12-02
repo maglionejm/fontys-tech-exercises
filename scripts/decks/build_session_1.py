@@ -1479,7 +1479,7 @@ if __name__ == "__main__":
     make_labels_fig()
     make_sample_population_fig()
     prs = slides()
-    out = "../m2-session-1-machine-learning-fundamentals.pptx"
+    out = "../../M2 - Machine Learning/slides/m2-session-1-machine-learning-fundamentals.pptx"
     ds.save_deck(prs, out, "M2 Session 1 - Machine Learning Fundamentals")
     print("Slides:", len(prs.slides._sldIdLst))
     print("Saved:", os.path.abspath(out))

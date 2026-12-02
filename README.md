@@ -8,7 +8,7 @@
 
 A hands-on Python course for learning data analytics, machine learning, natural language processing, generative AI, AI agents and building software with coding agents, from zero. Seven modules, fifteen notebooks, twenty teaching decks, and one guiding principle: **keep it simple**. Every notebook balances short theory blocks with immediate practice, explains every technical term the first time it appears, and ends with exercises plus worked solutions.
 
-Everything runs **in Google Colab with one click** or **locally**. No accounts, no API keys, no configuration files. All datasets load automatically from public sources.
+The notebooks run **in Google Colab with one click** or **locally**, and all datasets load automatically from public sources. Modules 1 to 4 need no accounts and no API keys; the agent modules (M5, M6 and Harness Engineering) call real language models and need your own Anthropic API key.
 
 **Course site:** [maglionejm.github.io/fontys-tech-exercises](https://maglionejm.github.io/fontys-tech-exercises/) tells the story of the dataset behind the course, shows example outputs from every module, and runs the course's final model in your browser.
 
@@ -17,7 +17,7 @@ Everything runs **in Google Colab with one click** or **locally**. No accounts, 
 | You are | Do this |
 |---|---|
 | **A student** | Click an *Open in Colab* badge below, choose **Runtime > Run all**, read top to bottom. Start with M1 notebook 1. |
-| **A teacher** | Read the [course site](https://maglionejm.github.io/fontys-tech-exercises/) for the storyline, then use the [M2 decks](presentations/) alongside the notebooks. |
+| **A teacher** | Read the [course site](https://maglionejm.github.io/fontys-tech-exercises/) for the storyline, then teach from the decks in each module's `slides/` folder alongside the notebooks and examples. |
 | **A contributor** | Read [CONTRIBUTING.md](CONTRIBUTING.md), run `make setup && make check`, open a pull request. |
 
 ## One dataset, nine notebooks
@@ -26,7 +26,7 @@ Every module works the same passenger list: 891 passengers of the Titanic, twelv
 
 Module 3 closes with the course's first final project rather than a lesson. Students receive 3,450 tweets labelled ironic or not, build a classifier, predict a hidden test set and write up their findings; the data, the evaluation rules and a baseline are given, the model and the analysis are theirs.
 
-Module 5 leaves the ship. It teaches **harness engineering**: everything around a language model that turns it into a reliable agent. Its four notebooks and two hands-on labs use only real components: the official Anthropic SDK on Claude models, Claude Code itself for skills, MCP, subagents and agent teams, a small readable `harness/` package for the loop, hooks, permissions and traces, and an eval suite that runs in GitHub Actions. The agents read this repository's own files, so every answer they give can be checked by opening the file they cite. The module needs an `ANTHROPIC_API_KEY` in a git-ignored `.env` file; there is no simulated model.
+Modules 5 and 6 leave the ship. **Agentic AI 1** builds an agent step by step, from a single model call to tools, the agent loop, memory, guardrails and evals, around one running example, a study assistant. **Agentic AI 2** has students build and ship a small product by directing a coding agent: a spec, tests, a web page with one AI feature, their own tool server, and a pull request with automatic checks. Both are taught from decks whose code is runnable and whose outputs come from real runs. **Harness Engineering** is advanced, optional material that goes deeper into the same ideas with four notebooks, two Claude Code labs and a small readable `harness/` package. These three need an `ANTHROPIC_API_KEY`; there is no simulated model.
 
 ## Course structure
 
@@ -40,7 +40,7 @@ Module 5 leaves the ship. It teaches **harness engineering**: everything around 
 
 ### M2 - Machine Learning
 
-The three notebooks tell one continuous story, predicting Titanic survival, but each one is self-contained and can be run on its own. Four generated teaching decks accompany this module in [`presentations/`](presentations/).
+The three notebooks tell one continuous story, predicting Titanic survival, but each one is self-contained and can be run on its own. Four teaching decks, one per session, are in [`slides/`](M2%20-%20Machine%20Learning/slides/).
 
 | # | Notebook | What you learn | Open in Colab |
 |---|----------|----------------|---------------|
@@ -92,7 +92,7 @@ Building real software by directing a coding agent ("vibe coding", done responsi
 
 ### M5 - Harness Engineering (advanced, optional)
 
-From prompt engineering to harness engineering: what sits around a model to make it an agent, and how to build it, on real components only. Notebooks 01 and 02 use the raw Anthropic SDK; notebooks 03 and 04 use the module's readable [`harness/`](M5%20-%20Harness%20Engineering/) package; two labs in [`lab/`](M5%20-%20Harness%20Engineering/lab/) run inside Claude Code. The module needs an Anthropic API key in a git-ignored `.env` (see the [module README](M5%20-%20Harness%20Engineering/README.md)). Four decks accompany the module in [`presentations/`](presentations/).
+From prompt engineering to harness engineering: what sits around a model to make it an agent, and how to build it, on real components only. Notebooks 01 and 02 use the raw Anthropic SDK; notebooks 03 and 04 use the module's readable [`harness/`](M5%20-%20Harness%20Engineering/) package; two labs in [`lab/`](M5%20-%20Harness%20Engineering/lab/) run inside Claude Code. The module needs an Anthropic API key in a git-ignored `.env` (see the [module README](M5%20-%20Harness%20Engineering/README.md)). Four decks accompany the module in [`slides/`](M5%20-%20Harness%20Engineering/slides/).
 
 | # | Notebook | What you learn | Open in Colab |
 |---|----------|----------------|---------------|
@@ -105,7 +105,16 @@ Recommended order: M1, then M2, then M3, each top to bottom. M1 notebook 1, all 
 
 ## Teaching decks
 
-[`presentations/`](presentations/) holds eight white-and-blue decks: four for the M2 sessions and four for the M5 sessions, 18 to 24 slides each, in two parts: a theory chapter (frameworks from MIT 6.390, Andrew Ng's courses and Harvard CS109A, plus data-quality and privacy research, all attributed on the slides) followed by practice on the Titanic. The decks are **generated** from Python in `presentations/src/`; every number on a slide comes from an executed notebook or a computation on the course dataset. Rebuild them with `make decks`.
+Twenty white-and-blue decks, each in the `slides/` folder of the module it teaches:
+
+| Module | Decks | Structure |
+|---|---|---|
+| [M2 - Machine Learning](M2%20-%20Machine%20Learning/slides/) | 4, one per session | theory chapter (MIT 6.390, Andrew Ng's courses, Harvard CS109A, attributed on the slides), then practice on the Titanic |
+| [M5 - Agentic AI 1](M5%20-%20Agentic%20AI%201/slides/) | 6, one per class | theory with sources from Anthropic, OpenAI, Google, AWS and Microsoft, then code slides read from runnable files |
+| [M6 - Agentic AI 2](M6%20-%20Agentic%20AI%202/slides/) | 6, one per class | the same, around one project built with a coding agent |
+| [M5 - Harness Engineering](M5%20-%20Harness%20Engineering/slides/) | 4, one per notebook | theory, then what the notebook builds and prints |
+
+All decks are **generated** from Python in [`scripts/decks/`](scripts/decks/); every number and every output box comes from an executed notebook or a real run. Rebuild them with `make decks`.
 
 ## How to run
 
@@ -149,16 +158,15 @@ All datasets are small, public, and load automatically:
 ```
 fontys-tech-exercises/
 ├── M1 - Descriptive analytics/            3 notebooks
-├── M2 - Machine Learning/                 3 notebooks
+├── M2 - Machine Learning/                 3 notebooks, slides/ (4 decks)
 ├── M3 - ML Architectures and Deployment/  3 notebooks
 ├── M3 - Natural Language Processing/      final project 1: starter notebook, guidelines.pdf, data/
-├── M4 - Generative AI/                    1 notebook (RAG basics) + final project 2: the paper brief, guidelines.pdf, paper template
-├── M5 - Agentic AI 1/                     6 class decks (slides/), 26 runnable examples, captured outputs
-├── M6 - Agentic AI 2/                     6 class decks (slides/), examples per class, the deadline-tracker project
-├── M5 - Harness Engineering/              advanced: 4 notebooks, 2 Claude Code labs, harness/ package, evals/, tests/
-├── presentations/                         8 generated decks (M2, Harness Engineering) + all deck builders (src/)
+├── M4 - Generative AI/                    1 notebook (RAG basics) + final project 2: paper brief, guidelines.pdf, template
+├── M5 - Agentic AI 1/                     slides/ (6 decks), examples/ (26 runnable files), captured/ (their outputs)
+├── M6 - Agentic AI 2/                     slides/ (6 decks), examples/ per class, deadline-tracker/ (the finished project)
+├── M5 - Harness Engineering/              advanced, optional: 4 notebooks, slides/ (4 decks), lab/, harness/, evals/, tests/
 ├── docs/                                  the course site (GitHub Pages)
-├── scripts/                               maintainer checks: notebook format, outputs, secrets, execution
+├── scripts/                               maintainer code: notebook checks, and decks/ (the deck builders)
 ├── .github/                               CI, notebook execution, Pages deploy, templates, CODEOWNERS, Dependabot
 ├── Makefile                               setup, check, test-notebooks, decks, site, clean
 ├── requirements.txt                       what students need
@@ -167,6 +175,8 @@ fontys-tech-exercises/
 ├── LICENSE                                MIT
 └── .gitignore  .gitattributes  .editorconfig  ruff.toml
 ```
+
+Every module folder follows the same pattern: a `README.md`, the notebooks or examples, and, where the module has decks, a `slides/` folder.
 
 When you run the notebooks, they create an `outputs/` folder next to themselves (cleaned data, saved models, dashboards, deployment files). Those files are yours to keep or delete; the notebooks recreate them on every run, and git ignores them on purpose.
 

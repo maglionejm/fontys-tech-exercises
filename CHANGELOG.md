@@ -16,6 +16,7 @@ All notable changes to this repository. Dates are in ISO format. The project doe
 - `scripts/check_notebooks.py` (format, outputs, secret patterns) and `scripts/run_notebooks.sh` (execute every notebook in a clean kernel).
 
 ### Changed
+- Repository layout simplified: every module keeps its own decks in a `slides/` folder (the M2 and Harness Engineering decks moved out of `presentations/`), the deck builders moved to `scripts/decks/`, and the top-level `presentations/` folder is gone. Each module folder now has a `README.md`. `make decks` rebuilds all twenty decks.
 - README rewritten: learning outcomes, start-here paths, site link, badges and the complete repository layout.
 
 ## 2026-09-20

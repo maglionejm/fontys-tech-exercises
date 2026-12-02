@@ -30,4 +30,4 @@ Every example that calls a model costs a little money on your own key.
 
 ## Rebuilding the decks
 
-The decks are generated: `.venv/bin/python presentations/src/agentic/build_all.py` from the repository root. Slides read their code from the files in this folder, so editing a file and rebuilding updates the slide.
+The decks are generated: `.venv/bin/python scripts/decks/agentic/build_all.py` from the repository root. Slides read their code from the files in this folder, so editing a file and rebuilding updates the slide.

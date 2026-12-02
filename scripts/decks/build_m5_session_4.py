@@ -1239,7 +1239,7 @@ if __name__ == "__main__":
     make_runaway_fig()
     make_subagent_fig()
     deck = slides()
-    out = "../m5-session-4-sub-agents-teams-and-the-discipline.pptx"
+    out = "../../M5 - Harness Engineering/slides/m5-session-4-sub-agents-teams-and-the-discipline.pptx"
     ds.save_deck(deck, out, FOOTER, author="M5 Harness Engineering course")
     print("Slides:", len(deck.slides._sldIdLst))
     print("Saved:", os.path.abspath(out))

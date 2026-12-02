@@ -8,7 +8,7 @@
 - [ ] The notebook still runs in Google Colab with `Runtime > Run all` (public data only, no local files)
 - [ ] No API keys, tokens, passwords, `.env` files or absolute local paths anywhere (code, outputs, metadata)
 - [ ] New terms are explained the first time they appear; exercises and solutions are updated
-- [ ] Decks were regenerated from `presentations/src` (never edited by hand)
+- [ ] Decks were regenerated from `scripts/decks` (never edited by hand)
 - [ ] `make check` passes locally
 
 ## Screenshots or output excerpts

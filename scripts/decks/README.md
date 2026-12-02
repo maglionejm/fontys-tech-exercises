@@ -8,7 +8,7 @@ Every teaching deck in this repository is generated from Python. The decks thems
 | Harness Engineering, 4 sessions | `M5 - Harness Engineering/slides/` | `build_m5_session_1.py` to `build_m5_session_4.py` |
 | Agentic AI 1 and 2, 12 classes | `M5 - Agentic AI 1/slides/`, `M6 - Agentic AI 2/slides/` | `agentic/build_all.py` |
 
-`deck_style.py` is the shared white-and-blue design system; `agentic/deckkit.py` adds code slides, flow diagrams, idea cards and sources slides on top of it. `shared_figs.py` holds charts used by more than one M2 deck.
+`deck_style.py` is the white-and-blue design system of the M2 and Harness Engineering decks. `agentic/deckkit.py` is the design system of the Agentic AI decks: a dark editorial look with a chapter tracker, and builders for agenda, statistics, timeline, ladder, two-by-two, case, sources, code and embedded-video slides. `shared_figs.py` holds charts used by more than one M2 deck.
 
 ## Rebuilding
 
@@ -41,4 +41,4 @@ The session 2 deck of Machine Learning pairs with notebook 01, sections 4 to 10.
 
 - **M2 Machine Learning.** One deck per session, 19 to 24 slides, in two parts: a theory chapter (frameworks from MIT 6.390, Andrew Ng's courses and Harvard CS109A / ISLR, attributed on the slides) and practice on the Titanic. Every number comes from an executed notebook.
 - **Harness Engineering.** One deck per notebook: theory from Anthropic's and OpenAI's engineering posts, then what the notebook builds and the numbers it prints.
-- **Agentic AI 1 and 2.** One deck per class: idea cards, diagrams and a sources slide (Anthropic, OpenAI, Google, AWS, Microsoft), then code slides that read their code from the module's `examples/` files and their output boxes from `captured/`.
+- **Agentic AI 1 and 2.** One deck per class, 25 to 30 slides, in four chapters announced by an agenda: *the big picture* (sourced numbers, a timeline, real incidents, a way to decide, often a video), *how it works* (the concept, with a sources slide for Anthropic, OpenAI, Google, AWS and Microsoft), *hands-on* (code slides that read their code from the module's `examples/` files and their output boxes from `captured/`) and *your turn*. Eight decks embed a YouTube video; it plays inside PowerPoint with an internet connection, and each slide carries the link as a fallback.

@@ -20,7 +20,7 @@ Check the install and open the lab folder:
 
 ```bash
 claude --version          # 2.1.278 (Claude Code) in the run recorded here
-cd "M5 - Harness Engineering/lab"
+cd "M6 - Agentic AI 2/lab"
 ```
 
 The folder is small on purpose so that every answer can be checked by opening a file:

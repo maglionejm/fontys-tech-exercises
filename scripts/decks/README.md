@@ -29,10 +29,10 @@ Never edit a `.pptx` by hand: change the builder, rebuild, commit both.
 | M2 Machine Learning | 2 | `m2-session-2-data-prep-and-feature-engineering.pptx` | 01, sections 4-10 |
 | M2 Machine Learning | 3 | `m2-session-3-model-selection-and-evaluation.pptx` | 02 |
 | M2 Machine Learning | 4 | `m2-session-4-optimization-and-deployment.pptx` | 03 |
-| Agentic AI 1 | class 3 | `M5-class-3-the-agent-loop.pptx` | Harness notebook 01 |
-| Agentic AI 1 | class 4 | `M5-class-4-context-memory-knowledge.pptx` | Harness notebook 02 |
-| Agentic AI 1 | class 5 | `M5-class-5-plans-structure-guardrails.pptx` | Harness notebook 03 |
-| Agentic AI 1 | class 6 | `M5-class-6-evals-and-teams.pptx` | Harness notebook 04 |
+| Agentic AI 1 | class 3 | `M5-class-3-the-agent-loop.pptx` | notebook 01 |
+| Agentic AI 1 | class 4 | `M5-class-4-context-memory-knowledge.pptx` | notebook 02 |
+| Agentic AI 1 | class 5 | `M5-class-5-plans-structure-guardrails.pptx` | notebook 03 |
+| Agentic AI 1 | class 6 | `M5-class-6-evals-and-teams.pptx` | notebook 04 |
 
 The session 2 deck of Machine Learning pairs with notebook 01, sections 4 to 10. The Agentic AI decks pair with the example files listed in each module's README.
 

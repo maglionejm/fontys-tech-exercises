@@ -8,8 +8,8 @@ on:
   pull_request:
     paths:
       - "**/*.ipynb"
-      - "M5 - Harness Engineering/harness/**"
-      - "M5 - Harness Engineering/evals/**"
+      - "M5 - Agentic AI 1/harness/**"
+      - "M5 - Agentic AI 1/evals/**"
       - "requirements*.txt"
       - "scripts/run_notebooks.sh"
       - ".github/workflows/notebooks.yml"
@@ -67,7 +67,7 @@ jobs:
         run: |
           for nb in "01-from-prompts-to-harnesses" "02-models-context-tools-and-skills" \
                     "03-building-a-harness" "04-sub-agents-teams-and-the-discipline"; do
-            scripts/run_notebooks.sh "M5 - Harness Engineering/$nb.ipynb"
+            scripts/run_notebooks.sh "M5 - Agentic AI 1/$nb.ipynb"
           done
       - name: Skipped (no ANTHROPIC_API_KEY secret)
         if: env.ANTHROPIC_API_KEY == ''

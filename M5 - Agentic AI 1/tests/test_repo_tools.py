@@ -10,14 +10,14 @@ from harness.repo_tools import _resolve
 def test_repo_root_holds_readme_and_module():
     root = repo_root()
     assert (root / "README.md").exists()
-    assert (root / "M5 - Harness Engineering").is_dir()
+    assert (root / "M5 - Agentic AI 1").is_dir()
 
 
 def test_read_file_reads_a_repository_file():
     assert read_file("LICENSE").startswith("MIT License")
 
 
-@pytest.mark.parametrize("path", [".env", "M5 - Harness Engineering/.env", "secrets.env", ".env.local", ".env.production"])
+@pytest.mark.parametrize("path", [".env", "M5 - Agentic AI 1/.env", "secrets.env", ".env.local", ".env.production"])
 def test_read_file_refuses_env_files(path):
     with pytest.raises(ValueError, match="credentials"):
         read_file(path)
@@ -49,13 +49,13 @@ def test_list_files_shows_github_but_no_other_dotfiles():
 
 def test_list_files_hides_local_scratch(tmp_path):
     (tmp_path / "README.md").write_text("x")
-    for folder in ["M5 - Harness Engineering", ".github", "docs", ".codex-build", "__pycache__", ".ipynb_checkpoints", ".git"]:
+    for folder in ["M5 - Agentic AI 1", ".github", "docs", ".codex-build", "__pycache__", ".ipynb_checkpoints", ".git"]:
         (tmp_path / folder).mkdir()
     for name in [".DS_Store", ".gitignore", ".env", ".env.example", "LICENSE"]:
         (tmp_path / name).write_text("x")
     set_repo_root(tmp_path)
     try:
-        assert list_files(".").splitlines() == [".github/", "docs/", "M5 - Harness Engineering/", "LICENSE", "README.md"]
+        assert list_files(".").splitlines() == [".github/", "docs/", "M5 - Agentic AI 1/", "LICENSE", "README.md"]
     finally:
         set_repo_root(None)
 

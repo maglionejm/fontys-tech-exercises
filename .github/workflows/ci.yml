@@ -18,7 +18,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install "ruff>=0.5"
-      - run: ruff check scripts "M5 - Harness Engineering/harness" "M5 - Harness Engineering/tests" "M5 - Agentic AI 1" "M6 - Agentic AI 2"
+      - run: ruff check scripts "M5 - Agentic AI 1/harness" "M5 - Agentic AI 1/tests" "M5 - Agentic AI 1/examples" "M6 - Agentic AI 2"
 
   notebooks:
     name: Notebook format, outputs and secrets

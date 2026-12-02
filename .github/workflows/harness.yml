@@ -7,9 +7,9 @@ name: Harness package
 on:
   pull_request:
     paths:
-      - "M5 - Harness Engineering/harness/**"
-      - "M5 - Harness Engineering/evals/**"
-      - "M5 - Harness Engineering/tests/**"
+      - "M5 - Agentic AI 1/harness/**"
+      - "M5 - Agentic AI 1/evals/**"
+      - "M5 - Agentic AI 1/tests/**"
       - ".github/workflows/harness.yml"
   workflow_dispatch:
 
@@ -18,7 +18,7 @@ permissions:
 
 defaults:
   run:
-    working-directory: "M5 - Harness Engineering"
+    working-directory: "M5 - Agentic AI 1"
 
 jobs:
   unit:
@@ -65,7 +65,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: harness-eval-results
-          path: "M5 - Harness Engineering/results.json"
+          path: "M5 - Agentic AI 1/results.json"
       - name: Skipped (no ANTHROPIC_API_KEY secret)
         if: env.ANTHROPIC_API_KEY == ''
         run: |

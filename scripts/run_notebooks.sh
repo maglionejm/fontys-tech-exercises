@@ -19,8 +19,8 @@ else
   # ANTHROPIC_API_KEY variable) the whole-repository run leaves it out and says so.
   prune_m5=()
   if [ -z "${ANTHROPIC_API_KEY:-}" ] && [ ! -f .env ]; then
-    echo "note: no ANTHROPIC_API_KEY or .env found; skipping 'M5 - Harness Engineering' notebooks"
-    prune_m5=(-o -path './M5 - Harness Engineering' -prune)
+    echo "note: no ANTHROPIC_API_KEY or .env found; skipping 'M5 - Agentic AI 1' notebooks"
+    prune_m5=(-o -path './M5 - Agentic AI 1' -prune)
   fi
   notebooks=()
   while IFS= read -r -d '' nb; do notebooks+=("$nb"); done \

@@ -28,13 +28,13 @@ $(BIN)/activate: requirements.txt requirements-dev.txt
 check: lint check-notebooks test-harness
 
 lint: setup
-	$(BIN)/ruff check scripts "M5 - Harness Engineering/harness" "M5 - Harness Engineering/tests" "M5 - Agentic AI 1" "M6 - Agentic AI 2"
+	$(BIN)/ruff check scripts "M5 - Agentic AI 1/harness" "M5 - Agentic AI 1/tests" "M5 - Agentic AI 1/examples" "M6 - Agentic AI 2"
 
 check-notebooks: setup
 	$(BIN)/python scripts/check_notebooks.py
 
 test-harness: setup
-	cd "M5 - Harness Engineering" && ../$(BIN)/python -m pytest tests -q
+	cd "M5 - Agentic AI 1" && ../$(BIN)/python -m pytest tests -q
 
 test-notebooks: setup
 	PATH="$(abspath $(BIN)):$$PATH" scripts/run_notebooks.sh

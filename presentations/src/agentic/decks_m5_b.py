@@ -50,7 +50,7 @@ def class_3():
         "stats counts calls and tokens so we can see the cost.",
         "Append the model's reply before anything else.",
         "No tool request: return the text. The agent is done.",
-    ], say="Walk through it line by line; students import this file in every later class.")
+    ])
     d.code("The agent loop, part 2: run the tools, send the results back", E + "agentkit.py", kicker="Code", lines=(22, 36), notes=[
         "One pass over the blocks: every tool_use gets run.",
         "try / except: a failing tool becomes text the model can read.",
@@ -171,7 +171,7 @@ def class_4():
         "Session 1 and 2 are separate runs. They share only notes.json.",
         "The system prompt tells the agent when to save and when to read.",
         "Open notes.json: you can read and correct what the agent 'knows' about you.",
-    ], output=d.out("c4_02_notes_memory.txt", max_lines=9), say="Delete notes.json before the demo to start clean.")
+    ], output=d.out("c4_02_notes_memory.txt", max_lines=9))
     d.two("What should an agent remember?", (
         "Worth saving", ["Lasting preferences: 'prefers mornings'", "Stable facts: programme, year, language",
                          "Decisions made: 'we agreed on 2 hours a day'"]), (

@@ -220,7 +220,7 @@ def class_2():
         "The Dutch date format is refused, with a reason, and nothing is saved.",
         "A done task disappears from the list.",
         "Three acceptance criteria checked by hand. Next class: by machine.",
-    ], say="Captured on 2 December 2026, so 'days left' counts from that date.")
+    ])
     d.two("Common mistakes with specs", (
         "In the spec", ["Describing the code instead of the behaviour", "No 'out of scope': the agent keeps adding",
                         "Criteria nobody could check"]), (

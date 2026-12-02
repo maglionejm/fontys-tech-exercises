@@ -67,7 +67,7 @@ def class_5():
         "Tools in RISKY stop and ask the person at the keyboard.",
         "We answered n. The tool returned 'Denied by the user'.",
         "The agent did not retry: it reported and offered the draft.",
-    ], output=d.out("c5_03_approval.txt", max_lines=9), say="Run it twice: once with n, once with y.")
+    ], output=d.out("c5_03_approval.txt", max_lines=9))
     d.code("Example 4: prompt injection and the defence that always works", E + "c5_04_injection.py", kicker="Code", notes=[
         "The 'web page' hides an instruction to email the student's notes.",
         "In this run the model ignored it with and without the rule. Models differ, and attacks get cleverer.",

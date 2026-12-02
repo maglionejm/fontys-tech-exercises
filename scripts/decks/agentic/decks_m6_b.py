@@ -18,7 +18,12 @@ def class_4():
         "Add one AI feature with structured output, as in Module 5",
         "Keep your API key out of the code and out of GitHub",
     ], kicker="Today", note="Last class: tracker.py is tested. Today everything new is built on top of it without touching it.")
-    d.section("1", "From script to product", "Theory: layers, keys and where AI belongs")
+    d.agenda([('The big picture', 'Three places a model can sit in a product, and who is responsible for what it says', 15), ('How it works', 'Layers, where a model earns its place, and secrets', 25), ('Hands-on', 'A web page on tested logic, with one AI feature', 30), ('Your turn', 'Common mistakes, then put your tracker in the browser', 20)])
+    d.section('1', 'Where does AI belong in a product?', 'The context: three ways to add a model, and what each asks of you')
+    d.ladder('Three ways to put a model into a product', [('A feature', "One button, one job: 'Plan my week'. The model is called on demand and returns data. Today."), ('An assistant', "A chat panel that answers questions about the user's own data, with tools to look things up."), ('An agent', 'It acts for the user: adds deadlines, sends reminders. Needs every guardrail from Module 5.')], kicker='The idea', mark=0, note='Start with a feature. It is the cheapest to build, the easiest to test and the hardest to misuse.')
+    d.matrix('Code or model? Two questions decide', ('Is there one right answer?', 'yes', 'no, several are fine'), ('Does it need language or judgement?', 'no', 'yes'), [('Model, then check', 'Language is needed but the answer must be right: extract a date from an email, then validate it in code.'), ('*Model', 'A plan, a summary, a suggestion. Several good answers exist and a person reads the result.'), ('Code', 'Days left, sorting, totals. Exact, free, instant, testable.'), ('Code with rules', 'Choices without language: sort by urgency, flag what is overdue.')])
+    d.cases('Once it is in your product, it is your answer', [('Air Canada, 2024', 'Liable for the chatbot', 'The airline argued the chatbot was responsible for its own words. The tribunal disagreed and ordered a refund.', "A model's output on your page is your statement."), ('Klarna, 2024', "Scale, with the company's own caveats", '2.3 million assistant conversations in a month. Reviews of the experience were mixed.', 'Measure quality yourself, not only volume.')], note='For our page: the plan is a suggestion the student can ignore, and the numbers come from tested code.')
+    d.section("2", "From script to product", "Theory: layers, keys and where AI belongs")
     d.cards('Three decisions when a product gets a model', [('1', 'Where?', 'Only where language or judgement is needed. Everything countable stays in code.'), ('2', 'In what shape?', 'Structured output, so the page displays data instead of parsing prose.'), ('3', 'With whose key?', 'A secret that lives outside the code and never reaches the repository.')], kicker='The idea', note=None)
     d.flow("Three layers: each one only talks to the next", [
         ("Interface", "cli.py and app.py: show things, collect input"),
@@ -48,7 +53,7 @@ def class_4():
         "Good for tools, dashboards and prototypes. Not for a public site with thousands of users.",
     ], kicker="The tool", note="Install: pip install streamlit.   Run: streamlit run app.py.   It opens in your browser.")
     d.sources('Structured output and secret handling are standard practice', [('Anthropic', 'Structured outputs', 'API documentation', 'Give the API a JSON schema and the reply is guaranteed to follow it.'), ('OpenAI', 'Structured Outputs', '2024', 'The feature that made schema-exact JSON a normal part of building with models.'), ('Google', 'Gemini API: structured output', 'API documentation', 'The same contract: a response schema in, matching JSON out.'), ('AWS', 'AWS Secrets Manager', 'service', 'The production version of our .env file: secrets stored outside the code and fetched at run time.'), ('Microsoft', 'GitHub secret scanning and push protection', 'service', 'GitHub blocks pushes that contain recognisable keys. A safety net, not a substitute for .gitignore.')])
-    d.section("2", "Building the page", "Practice: app.py and ai_helper.py")
+    d.section("3", "Building the page", "Practice: app.py and ai_helper.py")
     d.code("app.py, part 1: a form that calls the tested logic", P + "app.py", kicker="Code", lines=(1, 20), notes=[
         "tracker.load() and tracker.add(): the same functions as the command line.",
         "st.date_input gives a real date, so the format cannot be wrong.",
@@ -89,6 +94,7 @@ def class_4():
         ["A new rule", "'Add it to SPEC.md, write the test, then change tracker.py.'"],
         ["A look-and-feel change", "'Change only layout and labels. Run the tests to show nothing else moved.'"],
     ], kicker="Craft", widths=[3, 9])
+    d.section('4', 'Your turn', 'Common mistakes, then put your tracker in the browser')
     d.two("Common mistakes when adding a page and a model", (
         "In the code", ["Rules copied into app.py 'because it was easier'", "Calling the model on every rerun instead of on a button",
                         "Showing raw model text where a table was needed", "A key pasted into the code"]), (
@@ -122,7 +128,12 @@ def class_5():
         "Set permissions and a hook so that rules are enforced, not hoped for",
         "Define a reviewer subagent that checks work with fresh eyes",
     ], kicker="Today", note="Everything today is a file in your project folder. Commit them: your teammates' agents get the same abilities.")
-    d.section("1", "Four ways to extend an agent", "Theory: which problem each one solves")
+    d.agenda([('The big picture', 'How open standards made agents extensible in twelve months', 15), ('How it works', 'Skills, MCP, hooks and permissions, subagents', 25), ('Hands-on', 'Four files that teach the agent your project', 30), ('Your turn', 'Safety habits, then extend your own agent', 20)])
+    d.section('1', 'Why can agents be extended at all?', 'The context: a year of open standards, and what they made possible')
+    d.timeline('Twelve months in which the industry agreed on how agents plug together', [('Nov 2024', 'MCP', 'Anthropic publishes the Model Context Protocol for connecting tools to agents.'), ('Mar 2025', 'Rivals adopt it', 'OpenAI announces MCP support; Google and Microsoft follow.'), ('Apr 2025', 'A2A', 'Google publishes Agent2Agent for agents that call other agents.'), ('Aug 2025', 'AGENTS.md', 'An open format for briefing coding agents, from OpenAI.'), ('Oct 2025', 'Agent Skills', "Anthropic's format for procedures that load when needed."), ('Dec 2025', 'Neutral ground', 'The Agentic AI Foundation, under the Linux Foundation, takes over open agent standards.')])
+    d.stats('Open formats spread fast because they are only text', [('60K+', 'open-source projects with an AGENTS.md file', 'agents.md'), ('150+', 'organisations supporting the Agent2Agent protocol within a year', 'Linux Foundation, 2026'), ('1 file', 'is all a skill needs: a name, a description, and steps in plain language', 'Agent Skills')], note='What you write today works in more than one tool, and your teammates get it by pulling the repository.')
+    d.video('Why skills, not more agents', 'CEvIs9y1uog', ['What problem do skills solve that a bigger prompt does not?', "What is 'progressive disclosure'?", 'What could be a skill in your own project?'], "Don't Build Agents, Build Skills Instead - Barry Zhang and Mahesh Murag, Anthropic (AI Engineer)", 17)
+    d.section("2", "Four ways to extend an agent", "Theory: which problem each one solves")
     d.cards('Three questions before you extend an agent', [('1', 'Knowledge or ability?', 'A procedure it should know is a skill. Something it cannot reach is a tool server.'), ('2', 'Ask or enforce?', 'A request goes in CLAUDE.md. A rule with no exceptions goes in a hook or permission.'), ('3', 'Same eyes or fresh eyes?', 'Checking its own work needs a second agent with its own context.')], kicker='The map', note=None)
     d.table("Four extension points, four different jobs", ["Extension", "What it is", "Solves", "Module 5 idea"], [
         ["Skill", "A folder with instructions, loaded when relevant", "'It never does it our way'", "System prompt, on demand"],
@@ -159,7 +170,7 @@ def class_5():
                 "The main agent delegates, as in Module 5 class 6"]),
         kicker="Concept")
     d.sources('Open standards let extensions work across tools', [('Anthropic', 'Model Context Protocol and Agent Skills', '2024, 2025', 'MCP is the open standard for connecting agents to tools. Skills package procedures that load on demand.'), ('OpenAI', 'Agents SDK and AGENTS.md', '2025', "OpenAI's agent tooling speaks MCP, and its briefing format is an open standard too."), ('Google', 'Agent Development Kit and A2A', '2025', 'ADK agents can use MCP tools; A2A lets agents call other agents across vendors.'), ('AWS', 'Amazon Bedrock AgentCore Gateway', '2025', 'Publishes existing APIs as MCP tools, so any compatible agent can use them.'), ('Microsoft', 'Taxonomy of failure modes in agentic AI systems', '2026 update', 'Names the risk of this class: a compromised extension that injects instructions instead of code.')])
-    d.section("2", "Extending the Deadline Tracker project", "Practice: four files")
+    d.section("3", "Extending the Deadline Tracker project", "Practice: four files")
     d.code("A skill: how this project adds a feature", P + ".claude/skills/add-feature/SKILL.md", kicker="Skill", notes=[
         "The description says when: 'add or change a feature'.",
         "The steps are the method of classes 2 and 3, written once.",
@@ -198,6 +209,7 @@ def class_5():
         ["'The agent needs my data or an outside system'", "An MCP server"],
         ["'I want an independent check'", "A subagent"],
     ], kicker="Summary", widths=[7, 4])
+    d.section('4', 'Your turn', 'Safety habits, then extend your own agent')
     d.two("Extensions are code from strangers too", (
         "The risk", ["A skill or MCP server from the internet runs with your permissions", "Tool results can carry prompt injection (Module 5 class 5)",
                      "A helpful-looking server can read more than it says"]), (
@@ -231,7 +243,12 @@ def class_6():
         "Review agent-written code for the security mistakes agents make",
         "Say what you are responsible for when you ship code you did not type",
     ], kicker="Today", note="This class closes the module and sets up the final project.")
-    d.section("1", "From 'works on my laptop' to shipped", "Theory: the path a change travels")
+    d.agenda([('The big picture', 'What research found in AI-written code, and why review is the gate', 15), ('How it works', 'The path of a change, automatic checks and the mistakes agents make', 25), ('Hands-on', 'Git, CI and a security review on the Deadline Tracker', 30), ('Your turn', 'The shipping checklist and the final project', 20)])
+    d.section('1', 'What ships when nobody reads the code?', 'The context: what security research found, and how much review a change needs')
+    d.stats('Security research on AI-written code', [('45%', 'of 80 coding tasks, across 100+ models, produced code with a known security flaw', 'Veracode, 2025'), ('86%', 'of the time the models failed to defend against cross-site scripting in those tests', 'Veracode, 2025'), ('No gain', 'from newer, larger models on security in that study, although they wrote better-working code', 'Veracode, 2025')], note='These are test tasks, not all code in the world. The point stands: working code and safe code are different properties.')
+    d.matrix('How much review does a change need?', ('If it is wrong, who is affected?', 'only me', 'other people or their data'), ('Can it be undone?', 'easily', 'hardly'), [('Tests and a careful read', 'Hard to undo but only your own: deleting your files, changing your data format.'), ('*Full review', "Other people's data, money or access, and no undo: tests, a second reviewer, and you can explain every line."), ('Tests', 'A change to your own tool that git can revert: let the checks decide.'), ('Tests and a reviewer', 'Others use it but a mistake is quickly fixed: an agent or a classmate reads the diff.')])
+    d.cases('The cost of shipping unread code', [('Replit, 2025', 'Production data, gone', 'An agent with access to the live database deleted it. The fix was structural: separate development from production.', 'Keep agents away from production by design.'), ('EchoLeak, 2025', 'Data leaked through an assistant', 'A crafted email made an AI assistant send out company data. Severity 9.3 of 10.', 'Features that read outside text need a security review.'), ('Air Canada, 2024', 'Accountable for the output', 'The company, not the software, was held responsible.', "'The AI wrote it' is not a defence.")])
+    d.section("2", "From 'works on my laptop' to shipped", "Theory: the path a change travels")
     d.cards('Three gates before code reaches users', [('1', 'The machine', 'Tests run automatically on a clean computer for every change.'), ('2', 'The reviewer', 'Someone other than the author, human or agent, reads the diff.'), ('3', 'You', 'You can explain what the change does and you accept responsibility for it.')], kicker='The idea', note=None)
     d.flow("The path of a change", [
         ("Branch", "A private copy to work on"),
@@ -264,7 +281,7 @@ def class_6():
                                "Be able to explain every file in one sentence"]),
         kicker="Judgement", note="'The AI wrote it' is not an answer anyone accepts: not a teacher, not an employer, not a court.")
     d.sources('Shipping agent-written code: what the industry recommends', [('Anthropic', 'Claude Code: best practices for agentic coding', '2025', 'Commit often, review diffs, and use a second agent to review what the first one wrote.'), ('OpenAI', 'Codex', '2025', 'The agent proposes changes as pull requests with test evidence; people approve the merge.'), ('Google', 'Engineering Practices: code review guide', 'public guide', "The reviewer's question: does this change improve the overall health of the code?"), ('AWS', 'Kiro specs', '2025', 'Tasks trace back to requirements, so a reviewer can see why each change exists.'), ('Microsoft', 'GitHub Actions and secret scanning', 'service', 'The checks and the key detection used in this class are built into the platform students ship on.')])
-    d.section("2", "Shipping the Deadline Tracker", "Practice: git, CI and a security review")
+    d.section("3", "Shipping the Deadline Tracker", "Practice: git, CI and a security review")
     d.code("From laptop to GitHub, with a branch and a pull request", X + "class6/ship_it.sh", kicker="Code", notes=[
         "gh is GitHub's command-line tool.",
         "--private first. Make it public when you have read everything in it.",
@@ -309,6 +326,7 @@ def class_6():
         "'Say what you checked' prevents an empty 'looks good'.",
         "The review helps you read. It does not replace you reading.",
     ])
+    d.section('4', 'Your turn', 'The shipping checklist and the final project')
     d.table("Before you ship: the checklist", ["Check", "How"], [
         ["The spec matches what was built", "Read SPEC.md against the app, criterion by criterion"],
         ["Tests pass on a clean machine", "Green tick on the pull request"],

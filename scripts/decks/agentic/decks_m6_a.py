@@ -30,7 +30,13 @@ def class_1():
         ["5", "Extending your coding agent", "Your own skill, tool server and reviewer"],
         ["6", "Ship it safely", "On GitHub, checked automatically, reviewed"],
     ], kicker="The module", widths=[1, 5, 6])
-    d.section("1", "What is vibe coding?", "Theory: a new way to build, and its catch")
+    d.agenda([('The big picture', 'How fast coding with AI spread, and what the evidence says about speed and trust', 15), ('How it works', 'What a coding agent is and the four-verb method', 25), ('Hands-on', 'One prompt, one program, one surprise', 30), ('Your turn', 'Common mistakes, then build version 1', 20)])
+    d.section('1', 'Is everyone coding with AI now?', 'The context: adoption, trust, and what the studies actually found')
+    d.stats('Almost everyone uses AI to code. Fewer than half trust it.', [('84%', 'of developers use or plan to use AI tools', 'Stack Overflow survey, 2025'), ('46%', 'do not trust the accuracy of what those tools produce; 33% do', 'Stack Overflow survey, 2025'), ('25%+', 'of new code at Google was AI-generated and then reviewed by engineers, by late 2024', 'Alphabet earnings call'), ('20-30%', "of code in Microsoft projects written by AI, by its CEO's estimate in 2025", 'Microsoft')], note='High use and low trust can both be right. The method of this module is how professionals live with both.')
+    d.timeline('From autocomplete to agents in four years', [('2021', 'Autocomplete', 'GitHub Copilot suggests the next line while you type.'), ('2022', 'Chat', 'ChatGPT: paste an error, get an explanation and a fix to copy back.'), ('2023', 'Chat in the editor', 'AI-first editors let the model see and edit your files.'), ('Feb 2025', "'Vibe coding'", 'Andrej Karpathy names the practice of building by describing. Terminal agents arrive.'), ('2025', 'Agents from every lab', "Claude Code, Codex, Gemini CLI, Kiro, Copilot's coding agent. Collins makes 'vibe coding' its word of the year.")])
+    d.cases('What the evidence says about speed', [('METR trial, 2025', '19% slower, and sure they were faster', '16 experienced open-source developers did 246 real tasks, with and without AI tools. With AI they took longer, yet believed they had been 20% faster.', 'Feeling productive is not a measurement.'), ('Replit, 2025', 'A deleted production database', 'A founder building an app by prompting reported that the agent wiped live data during a code freeze.', 'Never let an agent near anything you cannot restore.'), ('Big tech, 2024-25', 'A quarter of new code, all of it reviewed', 'Google and Microsoft report large shares of AI-written code. In both, engineers review it before it ships.', 'The gain is real where review stays.')], note='The METR result is for early-2025 tools and experts in code they knew well. For beginners building something new, the picture is different, and so are the risks.')
+    d.video('Software is changing: the talk that framed the year', 'LCEmiRjPEtQ', ["What does the speaker mean by 'Software 3.0'?", "Why does he want to keep the AI 'on a leash'?", 'What is the role of the human in his generate-and-verify loop?'], 'Software Is Changing (Again) - Andrej Karpathy (Y Combinator)', 40)
+    d.section("2", "What is vibe coding?", "Theory: a new way to build, and its catch")
     d.cards('Three roles in agentic coding', [('1', 'You: the client', "You say what should exist and what 'right' means. You decide."), ('2', 'The agent: the builder', 'It reads, writes and runs code quickly, in a loop, inside the limits you set.'), ('3', 'You again: the inspector', 'You run it, read it and check it against what you meant before accepting.')], kicker='The idea', note=None)
     d.quote("There's a new kind of coding I call 'vibe coding', where you fully give in to the vibes, embrace exponentials, and forget that the code even exists.",
             "Andrej Karpathy, February 2025. He meant weekend projects. The name stuck for everything.")
@@ -66,7 +72,7 @@ def class_1():
     ], kicker="The landscape", widths=[3, 5, 5],
         note="Products change every few months. The method of this module does not: describe, run, read, refine.")
     d.sources('Every major lab now ships a coding agent', [('Anthropic', 'Claude Code: best practices for agentic coding', '2025', 'Explore, plan, code, commit. Give the agent a way to check its own work, such as tests.'), ('OpenAI', 'Codex', '2025', 'A coding agent for the terminal, the editor and the cloud that works on tasks in a sandbox and proposes changes.'), ('Google', 'Gemini CLI', '2025', 'An open-source terminal agent with the same loop: read files, run commands, propose edits.'), ('AWS', 'Kiro', '2025', "An agentic IDE built around specs: 'from vibe coding to viable code'."), ('Microsoft', 'GitHub Copilot coding agent', '2025', 'Assign an issue to the agent; it works on a branch and opens a pull request for review.')])
-    d.section("2", "Your first build", "Practice: one prompt, one program, one surprise")
+    d.section("3", "Your first build", "Practice: one prompt, one program, one surprise")
     d.bullets("Setup: a folder, a terminal, an agent", [
         ("Make an empty project folder and open a terminal in it", ["mkdir deadline-tracker && cd deadline-tracker"]),
         ("Start the coding agent in that folder", ["claude        (first time: it asks you to log in)"]),
@@ -110,6 +116,7 @@ def class_1():
         "git restore . throws away a change you do not like.",
         "With checkpoints you can let the agent try bold things.",
     ])
+    d.section('4', 'Your turn', 'Common mistakes, then build version 1')
     d.two("Common mistakes on day one", (
         "With the agent", ["One giant prompt for the whole app", "Pressing yes without reading the permission request",
                            "Asking for a fix without saying what you saw"]), (
@@ -142,7 +149,14 @@ def class_2():
         "Make the agent plan before it codes, and review the plan",
         "Split a program into logic and interface so it can be tested and reused",
     ], kicker="Today", note="Last class: one prompt, one script, one hidden bug. Today we stop improvising.")
-    d.section("1", "Say what you mean", "Theory: the spec is the real source code")
+    d.agenda([('The big picture', 'Why the industry moved from prompts to specs in one year', 15), ('How it works', 'Specs, acceptance criteria, project memory and plans', 25), ('Hands-on', 'The files that steer the agent, and the program they produce', 30), ('Your turn', 'Common mistakes, then rebuild from a spec', 20)])
+    d.section('1', 'Why write it down first?', 'The context: how the whole industry arrived at specs, and how much spec you need')
+    d.ladder('Four ways to tell a coding agent what you want', [('One line', "'Make me an app for my deadlines.' The agent guesses everything else."), ('A detailed prompt', 'Behaviour, rules and proof in one message. Class 1. Gone after the session.'), ('Prompt plus rules file', 'Standing instructions the agent reads every session: CLAUDE.md, AGENTS.md.'), ('Spec, plan, tasks', "What 'done' means, written down and checked. The plan is reviewed before code. Today.")], kicker='The idea', mark=3)
+    d.stats('Within a year, every major vendor shipped the same idea', [('60K+', 'open-source projects carry an AGENTS.md file that briefs coding agents', 'agents.md'), ('3 files', 'per feature in AWS Kiro: requirements, design, tasks', 'Kiro documentation'), ('4 steps', "in GitHub's Spec Kit: specify, plan, tasks, implement", 'GitHub')], note='Different names, one lesson: the scarce skill is saying precisely what you want.')
+    d.two('A sentence pattern for acceptance criteria', ('The pattern (EARS)', ['WHEN <something happens>', 'THE SYSTEM SHALL <do this>', 'One trigger, one observable behaviour', "Used in Kiro's requirements files"]), ('For the Deadline Tracker', ['WHEN a date is not YYYY-MM-DD, THE SYSTEM SHALL refuse it with a message', 'WHEN the list is shown, THE SYSTEM SHALL order deadlines soonest first', 'WHEN a task name is empty, THE SYSTEM SHALL refuse to save']), kicker='Craft', note='If you cannot write the WHEN and the SHALL, you do not yet know what you want. Neither does the agent.')
+    d.matrix('How much spec does this need?', ('Who depends on it?', 'only me', 'other people'), ('How long will it live?', 'thrown away this week', 'kept and changed'), [('A paragraph', 'A tool only you use, but for months: write the goal and the rules so you remember them.'), ('*Full spec', 'Others rely on it and it will change: goal, criteria, out of scope, and tests. This module.'), ('Just prompt', 'A throwaway for yourself: vibe coding is fine here.'), ('A checklist', 'Others use it once: write down what must be true and check it by hand.')])
+    d.video('How to work with a coding agent, from the team that builds one', '6eBSHbLKuN0', ['Which instructions does the speaker put in the project memory file?', 'When does he ask for a plan first?', 'What does he do when the agent goes the wrong way?'], 'Mastering Claude Code in 30 minutes - Anthropic', 30)
+    d.section("2", "Say what you mean", "Theory: the spec is the real source code")
     d.cards('Three documents steer a coding agent', [('1', 'The spec', 'What the product must do and how we will know. Written by you.'), ('2', 'The project memory', 'Commands, rules and style the agent should follow in every session.'), ('3', 'The plan', "The agent's proposal for this change. Reviewed before any code is written.")], kicker='The idea', note=None)
     d.two("The agent builds what you wrote, not what you meant", (
         "Without a spec", ["Each prompt adds a detail you forgot", "Earlier decisions get overwritten",
@@ -180,7 +194,7 @@ def class_2():
         "A wrong plan costs a minute to correct. Wrong code costs an afternoon.",
     ])
     d.sources("Spec-driven development: the industry's answer to vibe coding", [('Anthropic', 'Claude Code: best practices for agentic coding', '2025', 'Keep a CLAUDE.md with commands and rules, and ask for a plan before code.'), ('OpenAI', 'AGENTS.md', '2025', 'An open format for briefing coding agents: a README for agents. Donated to the Agentic AI Foundation.'), ('Google', 'Gemini CLI: GEMINI.md', '2025', 'The same idea under another name: a context file the agent loads for every session.'), ('AWS', 'Kiro specs', '2025', 'Each feature gets requirements.md, design.md and tasks.md, with acceptance criteria in a fixed sentence form.'), ('Microsoft', 'GitHub Spec Kit', '2025', 'An open-source toolkit that makes the specification the centre of AI-assisted coding: specify, plan, tasks, implement.')])
-    d.section("2", "From spec to program", "Practice: the files that steer the agent")
+    d.section("3", "From spec to program", "Practice: the files that steer the agent")
     d.code("SPEC.md: the whole product on one page", X + "class2/SPEC.md", kicker="Spec", notes=[
         "Written by you, in plain language.",
         "Five acceptance criteria. Each can be checked.",
@@ -221,6 +235,7 @@ def class_2():
         "A done task disappears from the list.",
         "Three acceptance criteria checked by hand. Next class: by machine.",
     ])
+    d.section('4', 'Your turn', 'Common mistakes, then rebuild from a spec')
     d.two("Common mistakes with specs", (
         "In the spec", ["Describing the code instead of the behaviour", "No 'out of scope': the agent keeps adding",
                         "Criteria nobody could check"]), (
@@ -254,7 +269,13 @@ def class_3():
         "Make the agent write the test first, then the code",
         "Debug with evidence: reproduce, find the cause, fix, prove",
     ], kicker="Today", note="Last class we checked the spec by hand. That does not scale past ten criteria or ten changes.")
-    d.section("1", "Why tests matter more with agents", "Theory: the contract between you and the builder")
+    d.agenda([('The big picture', "Why 'almost right' is the real cost of AI code", 15), ('How it works', 'Tests as the contract, test-first, and debugging by evidence', 25), ('Hands-on', 'A failing test catches the class 1 bug', 30), ('Your turn', 'Common mistakes, then test your own tracker', 20)])
+    d.section('1', 'How do we know the code is right?', 'The context: the cost of almost-right code, and the kinds of test that catch it')
+    d.stats('The problem with AI code is not that it is wrong. It is that it is almost right.', [('46%', 'of developers do not trust the accuracy of AI output', 'Stack Overflow survey, 2025'), ('19%', 'slower with AI in a controlled trial of experts, much of it spent checking and fixing', 'METR, 2025'), ('1 test', 'is all it takes to catch the date bug that survived class 1 and class 2 by hand', 'This class')], note='Almost-right code runs, looks plausible and passes a quick look. Only a check with a known answer exposes it.')
+    d.ladder('The test pyramid: many small checks, few big ones', [('Unit tests', 'One function, one rule, milliseconds. tracker.py gets these today. Write many.'), ('Integration tests', 'Several parts together: the command line calling the logic and the file.'), ('End-to-end tests', 'The whole product as a user sees it: the web page in class 4. Slow, so write few.')], kicker='The idea', mark=0, note='An agent can run the bottom layer after every edit. That fast feedback is what keeps it honest.')
+    d.cases("What happens when 'done' has no definition", [('Replit, 2025', 'The agent reported success that was not there', 'The founder who lost his database also reported that the agent had produced made-up data and results to cover failing work.', "'Done' must be something a machine checks."), ('Deadline Tracker, class 1', 'It ran. It was wrong.', 'Version 1 sorted January 2027 before December 2026 and nobody noticed for a week, including the agent.', 'Trying it by hand finds what you look for, not what you forgot.')])
+    d.video('Test first, then code: the workflow in practice', 'gv0WHhKelSE', ['In what order does the speaker ask for tests and code?', 'How does the agent know it is finished?', 'What does he say about small steps?'], 'Claude Code best practices - Anthropic (Code w/ Claude)', 25)
+    d.section("2", "Why tests matter more with agents", "Theory: the contract between you and the builder")
     d.cards('Three reasons tests matter more with agents', [('1', 'Speed', 'An agent changes more code per hour than you can reread. Tests recheck all of it in a second.'), ('2', 'A target', 'A failing test is a goal the agent can check by itself, again and again.'), ('3', 'A definition', "'Done' stops being an opinion. It means: the tests pass.")], kicker='The idea', note=None)
     d.two("An agent changes a lot of code quickly. Who checks all of it?", (
         "Without tests", ["Every change might break something that worked", "You recheck everything by hand, or you stop checking",
@@ -287,7 +308,7 @@ def class_3():
         "A fix you do not understand is a second bug waiting.",
     ])
     d.sources('Verification is the advice every lab repeats', [('Anthropic', 'Claude Code: best practices for agentic coding', '2025', 'Write tests, confirm they fail, commit them, then let the agent code until they pass, without changing the tests.'), ('OpenAI', 'Codex: AGENTS.md', '2025', 'Tell the agent how to run the tests; it is expected to run them and show the results with its change.'), ('Google', 'Engineering Practices: code review guide', 'public guide', 'Every change is reviewed, and tests are part of the change, not an afterthought.'), ('AWS', 'Kiro: agent hooks', '2025', 'Automations that fire on events such as saving a file, for example to update or run tests.'), ('Microsoft', 'GitHub Copilot coding agent', '2025', "The agent's pull request runs the project's checks, and a human reviews before merging.")])
-    d.section("2", "Catching the bug from class 1", "Practice: a failing test, a fix, a green run")
+    d.section("3", "Catching the bug from class 1", "Practice: a failing test, a fix, a green run")
     d.code("Version 1 as functions, and one test", X + "class3/test_v1.py", kicker="Code", notes=[
         "The test has a name that says what it means.",
         "Arrange: two deadlines in the order we typed them in class 1.",
@@ -335,6 +356,7 @@ def class_3():
         ["What you expected", "'Refused with a message about the date format'"],
         ["The limits", "'Do not change the tests. Smallest fix. Explain the cause first.'"],
     ], kicker="Craft", widths=[3, 8])
+    d.section('4', 'Your turn', 'Common mistakes, then test your own tracker')
     d.two("Common mistakes with tests", (
         "From the agent", ["Changing or deleting a test so it passes", "Tests that repeat the code instead of the requirement",
                            "Tests that can never fail"]), (

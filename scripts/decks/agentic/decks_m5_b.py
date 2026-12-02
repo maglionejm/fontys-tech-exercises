@@ -16,7 +16,12 @@ def class_3():
         "Send tool errors back to the model so it can correct itself",
         "Read a trace and say what the agent did and why",
     ], kicker="Today", note="Last class: one tool call by hand. Today: any number of tool calls, automatically.")
-    d.section("1", "Why a loop?", "Theory: one question, several steps")
+    d.agenda([('The big picture', 'How long can an agent work alone, and the patterns that came before the loop', 15), ('How it works', 'The loop, its stop conditions and its trace', 25), ('Hands-on', 'agentkit.py and four programs that use it', 30), ('Your turn', 'Common mistakes, then extend StudyBuddy', 20)])
+    d.section('1', 'How far can a loop go?', 'The context: task length, the simpler patterns, and when to use the loop')
+    d.stats('The loop is why agents can now work for hours', [('7 months', 'is how often the length of task an AI agent can finish has doubled, measured from 2019 to 2025', 'METR, 2025'), ('50%', "success rate defines the 'time horizon': the length of human task an agent completes half of the time", 'METR, 2025'), ('19%', 'slower: experienced developers with AI tools in a controlled trial, while believing they were 20% faster', 'METR, 2025')], note='Longer tasks mean more steps, and every step can go wrong. That is why the loop needs limits and a trace.')
+    d.cards('Before the loop: five simpler patterns that often suffice', [('1', 'Chain', 'Fixed steps in a row; each call uses the previous output.'), ('2', 'Route', 'Classify the request first, then send it to the right prompt.'), ('3', 'Parallel', 'Split the work, run the calls side by side, combine.'), ('4', 'Orchestrate', 'One call plans and hands sub-tasks to worker calls.'), ('5', 'Evaluate', 'One call writes, another judges, repeat until good.')], kicker='The alternatives', note="Anthropic's 'Building effective agents' (2024) calls these workflows: your code decides the steps. Reach for the loop when they are not enough.")
+    d.video('How the people who build agents think about the loop', 'D7_ipDqhtwk', ['When does the speaker say you should not build an agent?', "What does 'keep it simple' mean in practice?", "How should you think from the agent's point of view?"], 'How We Build Effective Agents - Barry Zhang, Anthropic (AI Engineer)', 15)
+    d.section("2", "Why a loop?", "Theory: one question, several steps")
     d.cards('The loop in three verbs', [('1', 'Decide', 'Call the model with everything so far. It either answers or asks for tools.'), ('2', 'Act', 'Run each requested tool. Catch failures and turn them into text.'), ('3', 'Observe', 'Append the results to the messages and go round again, until done or a limit is hit.')], kicker='The mechanism', note='Reason, act, observe: the ReAct pattern (Yao et al., 2022), which all five organisations build on.')
     d.bullets("One question can need three tools in the right order", [
         ("'How many days do I have left for my Marketing campaign plan?'", []),
@@ -43,7 +48,7 @@ def class_3():
         ["Human says stop", "A person interrupts or denies an action (class 5)", "The user"],
     ], kicker="The mechanism", widths=[2, 6, 2], note="An agent without a step limit is a bill without a ceiling.")
     d.sources('The same loop, in every agent framework', [('Anthropic', 'Building effective agents', '2024', "Agents are 'LLMs using tools based on environmental feedback in a loop'. Keep the loop simple and the stopping conditions explicit."), ('OpenAI', 'A practical guide to building agents', '2025', 'A run is a loop that continues until an exit condition: a final answer, an error, or a maximum number of turns.'), ('Google', 'Agents (whitepaper)', '2024', 'The orchestration layer repeats: take in information, reason, act. ReAct is its first reasoning framework.'), ('AWS', 'Strands Agents', '2025', 'An open-source SDK built around a model-driven agent loop: you supply a prompt and tools, the model plans the steps.'), ('Microsoft', 'AutoGen and Microsoft Agent Framework', '2023, 2025', 'Research and production frameworks in which agents take turns, call tools and stop on a termination condition.')])
-    d.section("2", "Building the loop", "Practice: agentkit.py and four programs that use it")
+    d.section("3", "Building the loop", "Practice: agentkit.py and four programs that use it")
     d.code("The agent loop, part 1: call the model, stop when it is done", E + "agentkit.py", kicker="Code", lines=(1, 22), notes=[
         "for step in range(...): this is the step limit.",
         "Every call sends the system prompt, the tools and all messages.",
@@ -97,6 +102,7 @@ def class_3():
         "Each question is a fresh run: this version has no memory between questions.",
         "Exercise idea: keep a history, as in class 1.",
     ], output=d.out("c3_04_chat_agent.txt", max_lines=5))
+    d.section('4', 'Your turn', 'Common mistakes, then extend StudyBuddy')
     d.two("Common mistakes with loops", (
         "In the code", ["No step limit", "Letting a tool exception crash the program", "Forgetting to append the model's reply before the results",
                         "Returning one tool_result when the model asked for two tools"]), (
@@ -130,7 +136,13 @@ def class_4():
         "Connect an agent to documents through a search tool",
         "Shorten a long history without losing the important facts",
     ], kicker="Today", note="Last class: the loop. Every step resends everything. Today we manage that 'everything'.")
-    d.section("1", "What the model sees", "Theory: the context window is the agent's desk")
+    d.agenda([('The big picture', 'Why more context is not better, and the kinds of memory an agent can have', 15), ('How it works', 'The context window, memory and knowledge behind tools', 25), ('Hands-on', 'Four programs: count, remember, search, compact', 30), ('Your turn', 'Common mistakes, then give StudyBuddy a memory', 20)])
+    d.section('1', 'What should an agent know?', 'The context: limits of attention, kinds of memory, and where each fact belongs')
+    d.stats('A bigger window does not mean better answers', [('0.75', 'words per token, as a rule of thumb for English. 1,000 tokens is about a page and a half', 'OpenAI documentation'), ('200K', 'tokens is a common context window: roughly a 500-page book that is reread and paid for on every call', 'Model documentation'), ('Context rot', 'the more tokens in the window, the worse the model recalls any one of them', 'Anthropic, 2025')], note='The goal is the smallest set of high-signal tokens that gets the job done, not the fullest window.')
+    d.cards('Four kinds of memory, borrowed from how people remember', [('W', 'Working', 'What is on the desk right now: the messages and results of this run.'), ('E', 'Episodic', 'What happened before: earlier conversations and what was decided.'), ('S', 'Semantic', 'Facts about the world and the user: preferences, documents, the course guide.'), ('P', 'Procedural', 'How to do things: instructions, rules and skills.')], kicker='The idea', note="From cognitive science, applied to agents by Sumers et al. (2023). Only the first lives in the model's window; the other three live in files and are fetched.")
+    d.matrix('Where does a piece of information belong?', ('How often is it needed?', 'every time', 'now and then'), ('How big is it?', 'small', 'large'), [('Summarise it', 'Needed always but too big: keep a short summary in the prompt and the full text behind a tool.'), ('*Search tool', 'Large and needed only sometimes: leave it outside, let the agent look it up. This is RAG.'), ('System prompt', "Small and always relevant: the rules, the role, today's date."), ('Note behind a tool', 'Small and occasional: a fact about the user, read when the question is personal.')])
+    d.video('Retrieval-augmented generation in six minutes', 'T-D1OfcDW1M', ['Which two problems of language models does retrieval address?', 'What does the model receive besides the question?', 'Link it to Module 4: where did we build this?'], 'What is Retrieval-Augmented Generation (RAG)? - IBM Technology', 6)
+    d.section("2", "What the model sees", "Theory: the context window is the agent's desk")
     d.cards('Three questions about what the model sees', [('1', 'What is on the desk?', 'The context window: system prompt, tools, messages, results. Limited and paid for on every call.'), ('2', 'What should be remembered?', 'Lasting facts go into a file or database that the agent reads and writes through tools.'), ('3', 'What can be looked up?', 'Documents stay outside. The agent searches them when a question needs them.')], kicker='Concept', note="Anthropic calls the first problem 'context rot': the more tokens in the window, the worse the recall.")
     d.two("The context window is everything the model can see at once", (
         "What is in it", ["The system prompt", "The descriptions of all tools", "Every message, tool request and tool result so far",
@@ -159,7 +171,7 @@ def class_4():
         ("Check", ["Count tokens before long calls", "Watch tokens-in per step in your trace"]),
     ], kicker="Concept", note="Prompt engineering asks 'how do I phrase it?'. Context engineering asks 'what should the model see right now?'.")
     d.sources('Context and memory are now an engineering discipline', [('Anthropic', 'Effective context engineering for AI agents', '2025', "Aim for the smallest set of high-signal tokens. Recall gets worse as the window fills: 'context rot'."), ('OpenAI', 'Agents SDK: sessions', '2025', 'Conversation history is stored and trimmed by a session object, so the application controls what is resent.'), ('Google', 'Agents (whitepaper)', '2024', 'Data stores give an agent knowledge beyond its training data: the retrieval pattern as a tool.'), ('AWS', 'Amazon Bedrock AgentCore Memory', '2025', 'Short-term session memory plus long-term strategies: semantic facts, summaries and user preferences.'), ('Microsoft', 'GraphRAG', '2024', 'Retrieval over a knowledge graph built from the documents, for questions that span many passages.')])
-    d.section("2", "Memory and knowledge in code", "Practice: four small programs")
+    d.section("3", "Memory and knowledge in code", "Practice: four small programs")
     d.code("Example 1: the context grows with every turn", E + "c4_01_tokens.py", kicker="Code", notes=[
         "Four short turns: 25, 93, 159, 241 input tokens.",
         "Each call resends all earlier turns.",
@@ -196,6 +208,7 @@ def class_4():
         ["The answer is in our documents", "Search tool (example 3)", "Answer quality depends on the search"],
         ["A tool returns huge results", "Return less: top 3 hits, first 500 characters", "The agent may need a second call"],
     ], kicker="Summary", widths=[4, 5, 4])
+    d.section('4', 'Your turn', 'Common mistakes, then give StudyBuddy a memory')
     d.two("Common mistakes with memory and knowledge", (
         "In the code", ["Pasting whole documents into the system prompt", "Search tools that return everything",
                         "Never deleting or correcting notes", "Summarising so often that facts fade"]), (

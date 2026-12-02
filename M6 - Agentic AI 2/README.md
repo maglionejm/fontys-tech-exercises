@@ -2,7 +2,7 @@
 
 Building and shipping software by directing a coding agent, in six practical classes. Running example: a Deadline Tracker.
 
-Each class is one deck in `slides/`: a theory chapter (ideas, diagrams, and what Anthropic, OpenAI, Google, AWS and Microsoft publish on the topic) followed by a practice chapter. Every piece of code on a slide is a runnable file here, and the output boxes on the slides come from real runs stored in `captured/` (December 2026, model `claude-haiku-5-5`). Wording differs from run to run; the structure does not.
+Each class is one deck in `slides/`, in four chapters with an agenda: the big picture (numbers, history, real cases, sometimes an embedded video), how it works (the concept, plus what Anthropic, OpenAI, Google, AWS and Microsoft publish on it), hands-on, and your turn. Every piece of code on a slide is a runnable file here, and the output boxes on the slides come from real runs stored in `captured/` (December 2026, model `claude-haiku-5-5`). Wording differs from run to run; the structure does not.
 
 | Class | Deck | Material in this folder |
 |---|---|---|

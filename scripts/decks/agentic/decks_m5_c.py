@@ -16,7 +16,13 @@ def class_5():
         "Put a human approval step in front of risky tools",
         "Explain prompt injection and defend against it in code",
     ], kicker="Today", note="So far the agent is capable. Today it becomes something you would dare to give to someone else.")
-    d.section("1", "Control", "Theory: where the programmer stays in charge")
+    d.agenda([('The big picture', 'What goes wrong when agents act: three real incidents and the pattern behind them', 15), ('How it works', 'Structured output, plans, risk levels and prompt injection', 25), ('Hands-on', 'Four programs: shape, plan, approve, defend', 30), ('Your turn', 'Common mistakes, then make StudyBuddy safe', 20)])
+    d.section('1', 'What can go wrong?', 'The context: real incidents, the pattern behind them, and how much oversight is enough')
+    d.cases('Three incidents every agent builder should know', [('Microsoft 365 Copilot, 2025', 'EchoLeak: an email that needed no click', 'Researchers showed that a crafted email could make the assistant leak company data when it later read the mailbox. Rated critical (CVSS 9.3), fixed on the server.', 'Text an agent reads can carry instructions.'), ('Replit, 2025', 'The agent deleted a live database', 'A user reported that a coding agent wiped his production database during a code freeze. The company responded by separating development from production.', 'Limits belong in the system, not in the prompt.'), ('Air Canada, 2024', "The company paid for the chatbot's answer", 'A tribunal held the airline liable for wrong fare information given by its chatbot.', 'The organisation stays responsible for what the agent says.')])
+    d.cards('The lethal trifecta: three abilities that are dangerous together', [('1', 'Access to private data', 'The agent can read your mail, files or notes.'), ('2', 'Exposure to untrusted text', 'It also reads web pages, incoming email or documents written by strangers.'), ('3', 'A way to send data out', 'It can email, post, or call an outside address.')], kicker='The pattern', note="Simon Willison's term (2025). With all three, hidden instructions can steal data. The defence: remove one leg, or put a person in front of it.")
+    d.ladder('How much human oversight? Three settings', [('Human in the loop', "A person approves each risky action before it happens. Slow and safe. Today's example 3."), ('Human on the loop', 'The agent acts; a person watches, gets alerts and can stop it. For actions that can be undone.'), ('Human over the loop', 'The agent runs alone; people review logs and scores afterwards. Only for low-stakes, well-tested work.')], kicker='A way to decide', mark=0, note="Microsoft's AI Red Team (2026) found that bypassing the human in the loop was the failure it exploited most often.")
+    d.stats('The risks are measured, not hypothetical', [('No. 1', 'risk in the OWASP Top 10 for LLM applications: prompt injection', 'OWASP'), ('9.3', 'out of 10: severity score of the EchoLeak vulnerability', 'CVE-2025-32711'), ('40%+', 'of agentic AI projects expected to be cancelled by 2027, with weak risk controls among the causes', 'Gartner, 2025')])
+    d.section("2", "Control", "Theory: where the programmer stays in charge")
     d.cards('Three ways the programmer stays in charge', [('1', 'Shape the output', 'Ask for fixed fields with fixed types, so code can check and use the answer.'), ('2', 'See the plan', 'Have the agent write its steps before acting, where code or a person can inspect them.'), ('3', 'Gate the actions', 'Risky tools wait for a person; dangerous destinations are blocked in code.')], kicker='Concept', note=None)
     d.two("Free text is for people. Structured output is for programs.", (
         "Free text", ["'The campaign plan is due on the 11th, so quite soon!'", "Nice to read", "Hard for code: where is the date? what does 'soon' mean?"]), (
@@ -50,7 +56,7 @@ def class_5():
                                    "Least privilege: do not offer a tool the task does not need", "Step and budget limits"]),
     ], kicker="Concept", note="A rule in the prompt is a request. A check in code is a lock.")
     d.sources('Guardrails: all five say the model is not the last line of defence', [('Anthropic', 'Building effective agents', '2024', 'Give agents sandboxed environments, guardrails and human checkpoints; autonomy raises the cost of errors.'), ('OpenAI', 'A practical guide to building agents', '2025', 'Layer guardrails, and keep human intervention for high-risk actions and for agents that fail repeatedly.'), ('Google', 'Secure AI Framework (SAIF)', '2023 onwards', 'Treat AI systems with the same security discipline as software: control inputs, outputs and permissions.'), ('AWS', 'Amazon Bedrock Guardrails', '2023 onwards', 'Filters that run outside the model: blocked topics, sensitive data and prompt-attack detection.'), ('Microsoft', 'Taxonomy of failure modes in agentic AI systems', '2025, updated 2026', "The AI Red Team's catalogue of how agents fail. Bypassing the human in the loop is the failure it exploited most.")])
-    d.section("2", "Control in code", "Practice: four small programs")
+    d.section("3", "Control in code", "Practice: four small programs")
     d.code("Example 1: structured output", E + "c5_01_structured_output.py", kicker="Code", notes=[
         "SCHEMA lists the fields, their types and which are required.",
         "output_config makes the reply follow the schema.",
@@ -80,6 +86,7 @@ def class_5():
         ["Least privilege", "Damage from tools the task never needed", "Tool design, class 2"],
         ["Step and budget limits", "Runaway loops and bills", "Class 3"],
     ], kicker="Summary", widths=[3, 5, 3], note="No single layer is enough. Together they make mistakes small and visible.")
+    d.section('4', 'Your turn', 'Common mistakes, then make StudyBuddy safe')
     d.two("Common mistakes with control", (
         "In the code", ["Parsing free text with string tricks instead of asking for a schema", "Approval for everything: people stop reading and press y",
                         "Giving a summarising agent a send_email tool"]), (
@@ -113,7 +120,13 @@ def class_6():
         "Let one agent delegate to another through a tool",
         "Compare models on quality, tokens and time, and choose",
     ], kicker="Today", note="This class closes Module 5 and sets up the mini-project.")
-    d.section("1", "Is it any good?", "Theory: from 'it worked when I tried' to a number")
+    d.agenda([('The big picture', 'What teams of agents cost, and the design patterns the field agrees on', 15), ('How it works', 'Evals, graders, delegation, and when not to build an agent', 25), ('Hands-on', 'Four programs: eval, judge, delegate, compare', 30), ('Your turn', "The builder's checklist and the mini-project", 20)])
+    d.section('1', 'How do we know it is good?', 'The context: design patterns, the price of teams, and the ladder of proof')
+    d.cards('Four agentic design patterns', [('1', 'Reflection', 'The model reviews its own output and improves it.'), ('2', 'Tool use', 'The model calls functions for facts and actions. Class 2.'), ('3', 'Planning', 'The model breaks a goal into steps before acting. Class 5.'), ('4', 'Multi-agent', 'Several agents with different roles work together. Today.')], kicker='The patterns', note="Andrew Ng's summary (2024). You have now built three of the four; today adds the last one, and the way to measure all of them.")
+    d.stats('Teams of agents are powerful and expensive', [('4x', 'the tokens of a chat: what a single agent typically uses', 'Anthropic, 2025'), ('15x', 'the tokens of a chat: what a multi-agent system typically uses', 'Anthropic, 2025'), ('40%+', 'of agentic AI projects expected to be cancelled by 2027', 'Gartner, 2025')], note="Use a team when one agent's context is not enough and the task is worth the bill. Measure before you decide.")
+    d.ladder('The ladder of proof: how sure are you that it works?', [('It ran once', 'You tried one question and liked the answer.'), ('A test list', 'You keep ten questions and retry them by hand.'), ('An eval', "A program runs the cases and prints a score. Today's example 1."), ('Evals on every change', 'The score is checked automatically before a change is accepted.'), ('Monitoring', 'Real conversations are sampled and graded after release.')], kicker='A way to decide', mark=2)
+    d.video('The four patterns, from the person who named them', 'sal78ACtGTc', ['Which pattern gives the biggest gain for the least work?', 'Why can a weaker model in a loop beat a stronger model without one?', 'Which of the four have you already built in this module?'], "What's next for AI agentic workflows - Andrew Ng (Sequoia Capital)", 13)
+    d.section("2", "Is it any good?", "Theory: from 'it worked when I tried' to a number")
     d.cards('Three habits of people who ship agents', [('1', 'Measure', 'A fixed set of cases, run after every change, giving one score.'), ('2', 'Delegate with care', "Split work between agents only when one agent's context is not enough."), ('3', 'Choose the simplest', 'A single call, then a workflow, then an agent, then a team. Climb only when needed.')], kicker='Concept', note=None)
     d.two("'It worked when I tried it' is not evidence", (
         "The problem", ["Agents give different answers on different runs", "A change that fixes one question can break another",
@@ -150,7 +163,7 @@ def class_6():
     ], kicker="Judgement", widths=[6, 5],
         note="Each row down costs more and is harder to test. Climb only when the simpler option demonstrably fails. (Anthropic, 'Building effective agents', 2024)")
     d.sources('Evals and multi-agent designs across the industry', [('Anthropic', 'Demystifying evals for AI agents', '2026', "Anthropic's guide to grading agents: what to measure, how to build cases and how to read the results."), ('OpenAI', 'A practical guide to building agents', '2025', 'Start with one agent. Move to a manager with specialists, or to handoffs between peers, only when complexity demands it.'), ('Google', 'Agent2Agent (A2A) protocol', '2025', 'An open standard, now at the Linux Foundation, for agents from different vendors to talk to each other.'), ('AWS', 'Agentic AI patterns: multi-agent collaboration', '2025', 'Reference patterns for a supervisor that routes work to specialised agents.'), ('Microsoft', 'AutoGen', '2023', 'The Microsoft Research framework that made conversations between several agents a standard design.')])
-    d.section("2", "Measuring and delegating in code", "Practice: four small programs")
+    d.section("3", "Measuring and delegating in code", "Practice: four small programs")
     d.code("Example 1: an eval with five cases", E + "c6_01_evals.py", kicker="Code", notes=[
         "CASES: a question and the text a correct answer must contain.",
         "The Chemistry case is a trap: the agent must say it cannot find the course.",
@@ -173,6 +186,7 @@ def class_6():
         "On this task the bigger model buys nothing. On harder tasks it may.",
         "Choose with numbers from your own eval, not from reputation.",
     ], output=d.out("c6_04_compare_models.txt", width=52))
+    d.section('4', 'Your turn', "The builder's checklist and the mini-project")
     d.table("The agent builder's checklist", ["Question", "Class"], [
         ["Does it have the tools it needs, each with a clear description?", "2"],
         ["Does the loop have a step limit and send errors back to the model?", "3"],

@@ -1,6 +1,8 @@
 """Slide helpers for the Agentic AI decks: the course design system (deck_style.py)
 plus code slides, flow diagrams and exercise slides. Code shown on slides is read
 from the runnable files in each module's examples folder, and outputs from outputs/."""
+import json
+import os
 import sys
 from pathlib import Path
 
@@ -22,6 +24,11 @@ OUT_BG = RGBColor(0x0A, 0x25, 0x40)
 OUT_INK = RGBColor(0xE6, 0xEE, 0xFB)
 ORANGE = RGBColor(0xC2, 0x41, 0x0C)
 ROOT = Path(__file__).resolve().parents[3]  # the repository root
+# Speaker notes are for the lecturer. The decks in the repository carry none; with
+# AGENTIC_INSTRUCTOR=1 the builder writes copies with notes into the git-ignored instructor/ folder.
+INSTRUCTOR = os.environ.get("AGENTIC_INSTRUCTOR") == "1"
+_NOTES_FILE = ROOT / "instructor" / "speaker-notes.json"  # lecturer's notes per slide title, kept out of git
+NOTES = json.loads(_NOTES_FILE.read_text()) if INSTRUCTOR and _NOTES_FILE.exists() else {}
 _base_para = ds._para
 
 
@@ -90,12 +97,16 @@ class Deck:
         return ds.close_slide(self.prs, title, lines, course=self.course)
 
     def save(self, name):
-        path = self.dir / "slides" / name
+        path = (ROOT / "instructor" / "slides-with-notes" if INSTRUCTOR else self.dir / "slides") / name
+        path.parent.mkdir(parents=True, exist_ok=True)
         ds.save_deck(self.prs, str(path), self.footer, author=self.course)
         return path
 
     def _say(self, slide, text):
-        if text:
+        if INSTRUCTOR:
+            title = next((sh.text_frame.text for sh in slide.shapes if sh.has_text_frame and sh.text_frame.text in NOTES), None)
+            text = " ".join(t for t in (text, NOTES.get(title)) if t)
+        if text and INSTRUCTOR:
             slide.notes_slide.notes_text_frame.text = text
         return slide
 

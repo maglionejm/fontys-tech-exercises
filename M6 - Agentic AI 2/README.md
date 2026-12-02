@@ -15,12 +15,14 @@ Each class is one deck in `slides/`, in four chapters with an agenda: the big pi
 
 ## Labs that belong to class 5
 
-Two guided labs run inside Claude Code on a small ready-made project. They live in [`../M5 - Harness Engineering/lab/`](../M5%20-%20Harness%20Engineering/lab/) (the folder keeps its old name so links keep working).
+Two guided labs run inside Claude Code on the small ready-made project in [`lab/`](lab/): its own `CLAUDE.md`, two skills, a subagent, hooks and a few documents to ask about. Every command in the guides is shown with the output it produced.
 
 | Lab | Guide |
 |---|---|
-| Skills and MCP | [02-lab-claude-code-skills-and-mcp.md](../M5%20-%20Harness%20Engineering/lab/02-lab-claude-code-skills-and-mcp.md) |
-| Subagents, hooks and permissions | [04-lab-claude-code-subagents-and-teams.md](../M5%20-%20Harness%20Engineering/lab/04-lab-claude-code-subagents-and-teams.md) |
+| Skills and MCP | [lab/02-lab-claude-code-skills-and-mcp.md](lab/02-lab-claude-code-skills-and-mcp.md) |
+| Subagents, hooks and permissions | [lab/04-lab-claude-code-subagents-and-teams.md](lab/04-lab-claude-code-subagents-and-teams.md) |
+
+The labs need Claude Code (`npm install -g @anthropic-ai/claude-code`, then `claude` inside the `lab/` folder) and cost a few cents per run.
 
 ## Running the code
 

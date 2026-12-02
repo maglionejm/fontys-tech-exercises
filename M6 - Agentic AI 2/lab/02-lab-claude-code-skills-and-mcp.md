@@ -8,7 +8,7 @@ Notebook 02 built three things by hand on the raw SDK: a catalog of skills with 
 
 ## Part 0 - Check the install
 
-Open a terminal in this folder (`M5 - Harness Engineering/lab/`).
+Open a terminal in this folder (`M6 - Agentic AI 2/lab/`).
 
 ```bash
 claude --version

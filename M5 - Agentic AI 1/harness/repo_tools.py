@@ -13,7 +13,7 @@ from pathlib import Path
 
 from .tools import tool
 
-MODULE_FOLDER = "M5 - Harness Engineering"
+MODULE_FOLDER = "M5 - Agentic AI 1"
 BLOCKED_FOLDERS = {".git", ".venv", ".claude", "__pycache__", ".ipynb_checkpoints", ".ruff_cache"}
 MAX_CHARS = 20_000
 

@@ -28,7 +28,7 @@ $(BIN)/activate: requirements.txt requirements-dev.txt
 check: lint check-notebooks test-harness
 
 lint: setup
-	$(BIN)/ruff check presentations/src scripts "M5 - Harness Engineering/harness" "M5 - Harness Engineering/tests"
+	$(BIN)/ruff check presentations/src scripts "M5 - Harness Engineering/harness" "M5 - Harness Engineering/tests" "M5 - Agentic AI 1" "M6 - Agentic AI 2"
 
 check-notebooks: setup
 	$(BIN)/python scripts/check_notebooks.py

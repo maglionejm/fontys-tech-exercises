@@ -1,0 +1,13 @@
+--- max_steps = 1 ---
+  step 1: get_today({}) -> 2026-12-07, Monday
+  step 1: get_deadlines({'course': 'Marketing'}) -> Campaign plan, due 2026-12-11; Peer review, due 20
+ANSWER: Stopped: step limit reached.
+model calls: 1 | tokens in: 609 
+
+--- max_steps = 6 ---
+  step 1: get_today({}) -> 2026-12-07, Monday
+  step 1: get_deadlines({'course': 'Marketing'}) -> Campaign plan, due 2026-12-11; Peer review, due 20
+  step 2: days_between({'start': '2026-12-07', 'end': '2026-12-11'}) -> 4
+ANSWER: You have 4 days left until your Marketing campaign plan is due on December 11, 2026. Today is Monday, December 7.
+model calls: 3 | tokens in: 2373 
+

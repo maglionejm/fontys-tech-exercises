@@ -1,0 +1,10 @@
+$ python deadlines.py add Marketing "Campaign plan" 11-12-2026
+Added: Campaign plan (Marketing), due 11-12-2026
+$ python deadlines.py add AI "Agent mini-project" 18-12-2026
+Added: Agent mini-project (AI), due 18-12-2026
+$ python deadlines.py add Marketing "Exam resit" 02-01-2027
+Added: Exam resit (Marketing), due 02-01-2027
+$ python deadlines.py list
+02-01-2027  Marketing  Exam resit
+11-12-2026  Marketing  Campaign plan
+18-12-2026  AI         Agent mini-project

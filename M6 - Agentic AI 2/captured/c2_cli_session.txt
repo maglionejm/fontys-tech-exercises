@@ -1,0 +1,14 @@
+$ python cli.py add Marketing "Exam resit" 2027-01-02
+Added: Exam resit
+  31 days  2027-01-02  Marketing  Exam resit
+$ python cli.py add AI "Agent mini-project" 2026-12-18
+Added: Agent mini-project
+  16 days  2026-12-18  AI         Agent mini-project
+  31 days  2027-01-02  Marketing  Exam resit
+$ python cli.py add AI "Paper" 18-12-2026
+Not saved: Invalid isoformat string: '18-12-2026'
+  16 days  2026-12-18  AI         Agent mini-project
+  31 days  2027-01-02  Marketing  Exam resit
+$ python cli.py done "Agent mini-project"
+Done: Agent mini-project
+  31 days  2027-01-02  Marketing  Exam resit

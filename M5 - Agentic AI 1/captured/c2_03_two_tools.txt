@@ -1,0 +1,3 @@
+What day is it?        -> ['get_today']
+What is due for AI?    -> ['get_deadlines']
+Say hello.             -> no tool, answers directly

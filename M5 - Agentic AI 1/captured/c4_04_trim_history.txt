@@ -1,0 +1,3 @@
+messages before: 8 | after: 4
+Summary so far: Sam is a Marketing student with an exam on 18 December. Sam can study 2 hours a day.
+still knows: Your exam is on 18 December.

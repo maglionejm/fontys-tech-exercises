@@ -1,0 +1,6 @@
+title: Deadline Tracker
+metric: Open deadlines = 3
+exceptions on load: 0
+after adding one: Open deadlines = 4; message: Added: Peer review
+empty task: Course and task cannot be empty.
+AI plan lines shown: 5; exceptions: 0

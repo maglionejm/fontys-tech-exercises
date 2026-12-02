@@ -1,0 +1,8 @@
+tool: list_deadlines - List the student's open deadlines, soonest first, with days left.
+tool: add_deadline - Add a deadline. due must be YYYY-MM-DD.
+add_deadline -> Added: Demo video, due 2026-12-16.
+add_deadline -> Not saved: Invalid isoformat string: 'next week'
+list_deadlines ->
+9 days: Campaign plan (Marketing), due 2026-12-11
+14 days: Demo video (AI), due 2026-12-16
+16 days: Agent mini-project (AI), due 2026-12-18

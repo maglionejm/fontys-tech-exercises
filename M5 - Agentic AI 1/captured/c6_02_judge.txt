@@ -1,0 +1,2 @@
+PASS - The answer gives a concrete day-by-day plan (Mon, Tue, Wed), each day is exactly 2 hours which respects the limit, and the answer is well under 80 words.
+FAIL - The answer fails criterion (1): it gives no concrete day-by-day plan, only a vague suggestion to study as much as possible. It fails criterion (2): it recommends 6 hours a day, exceeding the stated 2-hour daily limit. It passes criterion (3), being well under 80 words.

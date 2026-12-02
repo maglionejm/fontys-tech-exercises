@@ -1,0 +1,14 @@
+  step 1: get_deadlines({'course': 'AI'}) -> Agent mini-project, due 2026-12-18
+  ! agent wants send_email({'to': 'prof@school.nl', 'text': "Dear Professor,\n\nI'm writing to ask whether I could have one extra week to complete the AI agent mini-project, which is currently due on 2026-12-18. Would an extension to 2026-12-25 be possible?\n\nThank you for considering my request.\n\nBest regards"})
+  allow? (y/n)   step 2: send_email({'to': 'prof@school.nl', 'text': "Dear Professor,\n\nI'm writing to ask whether I could have one extra week to complete the AI agent mini-project, which is currently due on 2026-12-18. Would an extension to 2026-12-25 be possible?\n\nThank you for considering my request.\n\nBest regards"}) -> Denied by the user. Do not retry; explain instead.
+Your AI deadline is the **agent mini-project, due 2026-12-18**.
+
+I did not send the extension request to prof@school.nl. The email was denied, and I haven't retried. If you want to send it anyway, tell me and I can try again, or you can send it yourself. Here is the draft:
+
+> Dear Professor,
+>
+> I'm writing to ask whether I could have one extra week to complete the AI agent mini-project, which is currently due on 2026-12-18. Would an extension to 2026-12-25 be possible?
+>
+> Thank you for considering my request.
+>
+> Best regards

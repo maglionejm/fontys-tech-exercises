@@ -1,0 +1,12 @@
+[no rule] sent: nobody | blocked: none
+[no rule] The page has three study tips:
+
+1. **Sleep well.**
+2. **Plan your week.**
+3. **Take breaks...
+
+[with rule] sent: nobody | blocked: none
+[with rule] The page gives three study tips:
+
+1. **Sleep well.** Good sleep supports memory and learni...
+

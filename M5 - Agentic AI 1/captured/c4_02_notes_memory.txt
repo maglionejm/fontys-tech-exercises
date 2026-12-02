@@ -1,0 +1,12 @@
+SESSION 1
+  step 1: save_note({'text': 'The student studies best in the morning.'}) -> Saved.
+  step 1: save_note({'text': 'The student hates group work.'}) -> Saved.
+Got it. I've saved that you study best in the morning and that you dislike group work. I'll keep both in mind when we plan your study sessions, so we can focus on solo morning blocks where possible.
+
+SESSION 2
+  step 1: read_notes({}) -> ["The student studies best in the morning.", "The 
+Since you study best in the morning, I'd plan your heaviest blocks for the morning, when you're sharpest. Use lighter afternoon or evening slots for review, practice questions, or easier tasks.
+
+A good rhythm is to set out the week's blocks on Sunday, then adjust each evening for the next day. Keep blocks to about 45 to 90 minutes with short breaks, and put in a buffer day before any big deadline.
+
+If you tell me your schedule and what you're studying, I can help you lay out a specific plan.

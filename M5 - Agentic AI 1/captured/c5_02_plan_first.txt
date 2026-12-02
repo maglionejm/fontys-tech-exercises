@@ -1,0 +1,16 @@
+plan 1. Call get_today to determine the current date.
+plan 2. Call get_deadlines with course set to AI to retrieve the AI deadlines.
+plan 3. Call get_deadlines with course set to Marketing to retrieve the Marketing deadlines.
+plan 4. Compare all retrieved deadlines and identify the one with the earliest date.
+plan 5. Call days_between with start set to today's date and end set to the earliest deadline's date to get the number of days away.
+
+  step 1: get_today({}) -> 2026-12-07, Monday
+  step 1: get_deadlines({'course': 'AI'}) -> Agent mini-project, due 2026-12-18
+  step 1: get_deadlines({'course': 'Marketing'}) -> Campaign plan, due 2026-12-11; Peer review, due 20
+  step 2: days_between({'start': '2026-12-07', 'end': '2026-12-11'}) -> 4
+
+ANSWER: The earliest deadline is the **Marketing campaign plan, due Friday, December 11, 2026**. It's **4 days away** from today (Monday, December 7, 2026).
+
+Your other deadlines, in order:
+- Marketing peer review: December 15, 2026
+- AI agent mini-project: December 18, 2026

@@ -1,0 +1,335 @@
+"""Module 6 - Agentic AI 2 (vibe coding), classes 4 to 6."""
+from deckkit import Deck
+from decks_m6_a import term
+
+M = "M6 - Agentic AI 2"
+COURSE = "Agentic AI 2: building with coding agents - Module 6"
+X = "examples/"
+P = "deadline-tracker/"
+
+
+def class_4():
+    d = Deck(M, COURSE, "M6 Class 4 - A web app with an AI feature")
+    d.title("Module 6 - Class 4 of 6", "A web app with an AI feature",
+            "Putting a page in the browser on top of tested logic, and adding a language model where it earns its place")
+    d.bullets("After today you can do four things", [
+        "Build a web page in Python with Streamlit, by directing your agent",
+        "Explain why the page and the logic live in different files",
+        "Add one AI feature with structured output, as in Module 5",
+        "Keep your API key out of the code and out of GitHub",
+    ], kicker="Today", note="Last class: tracker.py is tested. Today everything new is built on top of it without touching it.")
+    d.section("1", "From script to product", "Theory: layers, keys and where AI belongs")
+    d.cards('Three decisions when a product gets a model', [('1', 'Where?', 'Only where language or judgement is needed. Everything countable stays in code.'), ('2', 'In what shape?', 'Structured output, so the page displays data instead of parsing prose.'), ('3', 'With whose key?', 'A secret that lives outside the code and never reaches the repository.')], kicker='The idea', note=None)
+    d.flow("Three layers: each one only talks to the next", [
+        ("Interface", "cli.py and app.py: show things, collect input"),
+        ("Logic", "tracker.py: rules and calculations, tested"),
+        ("Data", "deadlines.json: what must survive a restart"),
+    ], kicker="The idea", below=[
+        "We add a second interface today. The logic does not change, so the tests still protect us.",
+        "Tell the agent which layer a change belongs to. 'Put this in app.py, do not touch tracker.py.'",
+        "In plain words: a shop counter, a back office and a filing cabinet.",
+    ])
+    d.two("Where does a language model earn its place?", (
+        "Use plain code when", ["The answer can be calculated: days left, sorting, counting", "It must be exactly right every time",
+                                "It should be free and instant"]), (
+        "Use a model when", ["The task needs language or judgement: plan, summarise, explain", "Several answers would be acceptable",
+                             "A person will read and can correct the result"]),
+        kicker="Judgement", note="Our split: tracker.py counts the days, the model proposes how to spend them.")
+    d.two("Secrets: the key lives in .env, and .env never leaves your laptop", (
+        "The pattern", [".env holds ANTHROPIC_API_KEY=...", "load_dotenv() reads it when the program starts",
+                        ".gitignore lists .env, so git never uploads it", ".env.example shows others which keys they need, without values"]), (
+        "Why it matters", ["Keys on GitHub are found by bots within minutes", "Somebody else then spends your money",
+                           "Coding agents sometimes paste keys into code to 'make it work'. Refuse."]),
+        kicker="Safety", note="If a key was ever committed, deleting the line is not enough: revoke the key and make a new one.")
+    d.bullets("Why Streamlit for a first web app", [
+        "The whole page is one Python file: no HTML, CSS or JavaScript",
+        "Widgets are function calls: st.text_input, st.button, st.dataframe",
+        "The file reruns from top to bottom on every click, so the code reads like a script",
+        "Good for tools, dashboards and prototypes. Not for a public site with thousands of users.",
+    ], kicker="The tool", note="Install: pip install streamlit.   Run: streamlit run app.py.   It opens in your browser.")
+    d.sources('Structured output and secret handling are standard practice', [('Anthropic', 'Structured outputs', 'API documentation', 'Give the API a JSON schema and the reply is guaranteed to follow it.'), ('OpenAI', 'Structured Outputs', '2024', 'The feature that made schema-exact JSON a normal part of building with models.'), ('Google', 'Gemini API: structured output', 'API documentation', 'The same contract: a response schema in, matching JSON out.'), ('AWS', 'AWS Secrets Manager', 'service', 'The production version of our .env file: secrets stored outside the code and fetched at run time.'), ('Microsoft', 'GitHub secret scanning and push protection', 'service', 'GitHub blocks pushes that contain recognisable keys. A safety net, not a substitute for .gitignore.')])
+    d.section("2", "Building the page", "Practice: app.py and ai_helper.py")
+    d.code("app.py, part 1: a form that calls the tested logic", P + "app.py", kicker="Code", lines=(1, 20), notes=[
+        "tracker.load() and tracker.add(): the same functions as the command line.",
+        "st.date_input gives a real date, so the format cannot be wrong.",
+        "The ValueError from tracker.py becomes a red message on the page.",
+        "No rule about deadlines is written here.",
+    ])
+    d.code("app.py, part 2: the list and the AI button", P + "app.py", kicker="Code", lines=(21, 32), notes=[
+        "st.metric shows the count, st.dataframe the table.",
+        "Days left come from tracker.days_left: calculated, not generated.",
+        "The model is called only when the user presses the button.",
+        "plan_week returns a list of days. The page only displays it.",
+    ])
+    d.code("ai_helper.py: the one place that talks to a model", P + "ai_helper.py", kicker="Code", notes=[
+        "Structured output, exactly as in Module 5 class 5.",
+        "PLAN says: a list of days, each with day, focus and hours.",
+        "The limit of hours per day is in the system prompt.",
+        "today is a parameter, so the function can be tested.",
+        "One file to change if you switch model or provider.",
+    ])
+    d.code("What the planner returned", text=term(d, "c4_plan_week.txt", width=74), label="plan_week(deadlines, 2), today = Mon 7 Dec 2026",
+           kicker="Run", notes=[
+        "Five days, never more than 2 hours.",
+        "It worked on the campaign plan first, because that is due first.",
+        "It is a proposal. The student decides.",
+        "Run it twice and the wording changes. The structure does not.",
+    ])
+    d.code("Checking the page without clicking: a headless test", text=term(d, "c4_app_test.txt", width=74), label="streamlit.testing AppTest",
+           kicker="Run", notes=[
+        "Streamlit can run a page in a test and press its buttons.",
+        "Page loads with no errors and shows 3 open deadlines.",
+        "Adding one makes it 4. An empty task shows the message from tracker.py.",
+        "The AI button produced 5 plan lines.",
+        "Ask your agent: 'write an AppTest for the add form'.",
+    ])
+    d.table("Prompts that keep the agent inside the lines", ["You want", "Say"], [
+        ["A new page element", "'In app.py only. Use tracker.py functions; do not add logic to the page.'"],
+        ["An AI feature", "'Put the model call in ai_helper.py. Return structured data. No key in code.'"],
+        ["A new rule", "'Add it to SPEC.md, write the test, then change tracker.py.'"],
+        ["A look-and-feel change", "'Change only layout and labels. Run the tests to show nothing else moved.'"],
+    ], kicker="Craft", widths=[3, 9])
+    d.two("Common mistakes when adding a page and a model", (
+        "In the code", ["Rules copied into app.py 'because it was easier'", "Calling the model on every rerun instead of on a button",
+                        "Showing raw model text where a table was needed", "A key pasted into the code"]), (
+        "In the thinking", ["Using a model for something a function does exactly", "Believing a plan because it looks tidy",
+                            "Forgetting that every click on the AI button costs money"]),
+        kicker="Watch out")
+    d.exercise("Put your tracker in the browser", [
+        "Create .env, .env.example and .gitignore first. Check with git status that .env is not listed.",
+        "Ask your agent for app.py: a form, the table and a count, using tracker.py only.",
+        "Run streamlit run app.py. Add a deadline with an empty task. What do you see?",
+        "Add ai_helper.py with one AI feature of your choice: a week plan, a priority tip, or a motivating summary.",
+        "Run pytest. Still green? Commit.",
+    ], 40, "Your page adds and lists deadlines, one button calls a model and shows structured results, and git status never shows .env.",
+        hint="If the agent wants to edit tracker.py for a page feature, stop and ask why.")
+    d.close("What to remember from class 4", [
+        "Interface, logic, data: new screens reuse tested logic",
+        "Code for what can be calculated, a model for language and judgement",
+        "Model calls live in one file and return structured data",
+        "The key lives in .env, and .env is in .gitignore. Next class: teaching your agent new tricks",
+    ])
+    return d.save("M6-class-4-web-app-with-ai.pptx")
+
+
+def class_5():
+    d = Deck(M, COURSE, "M6 Class 5 - Extending your coding agent")
+    d.title("Module 6 - Class 5 of 6", "Extending your coding agent",
+            "Skills, MCP servers, hooks and subagents: turning a general assistant into one that knows your project")
+    d.bullets("After today you can do four things", [
+        "Write a skill: a procedure the agent follows when the moment comes",
+        "Build an MCP server that gives any agent tools for your own data",
+        "Set permissions and a hook so that rules are enforced, not hoped for",
+        "Define a reviewer subagent that checks work with fresh eyes",
+    ], kicker="Today", note="Everything today is a file in your project folder. Commit them: your teammates' agents get the same abilities.")
+    d.section("1", "Four ways to extend an agent", "Theory: which problem each one solves")
+    d.cards('Three questions before you extend an agent', [('1', 'Knowledge or ability?', 'A procedure it should know is a skill. Something it cannot reach is a tool server.'), ('2', 'Ask or enforce?', 'A request goes in CLAUDE.md. A rule with no exceptions goes in a hook or permission.'), ('3', 'Same eyes or fresh eyes?', 'Checking its own work needs a second agent with its own context.')], kicker='The map', note=None)
+    d.table("Four extension points, four different jobs", ["Extension", "What it is", "Solves", "Module 5 idea"], [
+        ["Skill", "A folder with instructions, loaded when relevant", "'It never does it our way'", "System prompt, on demand"],
+        ["MCP server", "A small program that offers tools", "'It cannot reach my data'", "Tools (class 2)"],
+        ["Hook and permissions", "Commands and rules the harness enforces", "'It forgets to run the tests'", "Guardrails in code (class 5)"],
+        ["Subagent", "A second agent with its own role and context", "'It approves its own work'", "Agent as a tool (class 6)"],
+    ], kicker="The map", widths=[3, 5, 4, 4])
+    d.two("Skills: procedures, loaded only when needed", (
+        "What a skill is", ["A folder: .claude/skills/<name>/SKILL.md", "A name and a description at the top",
+                            "Below it: the steps, in plain language", "Can include scripts and templates"]), (
+        "How it is used", ["Only the description is in the context all the time", "The body is loaded when the request matches",
+                           "So the description must say WHEN to use it", "You can also call it yourself: /add-feature"]),
+        kicker="Concept", note="CLAUDE.md is for rules that always apply. A skill is for a procedure that applies sometimes.")
+    d.flow("MCP: one standard plug between agents and tools", [
+        ("Your data", "deadlines.json, a database, an API"),
+        ("MCP server", "A small program that describes and runs tools"),
+        ("Any MCP client", "Claude Code, Claude Desktop, Cursor and others"),
+        ("The model", "Sees the tools like any other and asks for them"),
+    ], kicker="Concept", below=[
+        "Model Context Protocol, an open standard introduced by Anthropic in 2024.",
+        "In Module 5 you wrote tools for one agent. An MCP server offers the same tools to every agent that speaks MCP.",
+        "In plain words: a USB port for tools. Build once, plug in anywhere.",
+    ])
+    d.two("Hooks and permissions: rules the agent cannot forget", (
+        "Permissions", ["allow: commands that need no question, such as pytest", "deny: things that never happen, such as reading .env",
+                        "Everything else: the agent asks you"]), (
+        "Hooks", ["A command the harness runs at a fixed moment", "PostToolUse after Edit or Write: run the tests",
+                  "The agent sees the output and reacts", "It is not the model's choice: it always happens"]),
+        kicker="Concept", note="A sentence in CLAUDE.md is a request. A hook or a deny rule is a lock. Same lesson as Module 5 class 5.")
+    d.two("Subagents: a second opinion with a clean desk", (
+        "Why", ["The agent that wrote the code tends to approve it", "A reviewer with its own context sees only the result",
+                "It can have fewer tools: read, not edit"]), (
+        "How", ["A file: .claude/agents/<name>.md", "Description: when to call it", "Body: its role and what to report",
+                "The main agent delegates, as in Module 5 class 6"]),
+        kicker="Concept")
+    d.sources('Open standards let extensions work across tools', [('Anthropic', 'Model Context Protocol and Agent Skills', '2024, 2025', 'MCP is the open standard for connecting agents to tools. Skills package procedures that load on demand.'), ('OpenAI', 'Agents SDK and AGENTS.md', '2025', "OpenAI's agent tooling speaks MCP, and its briefing format is an open standard too."), ('Google', 'Agent Development Kit and A2A', '2025', 'ADK agents can use MCP tools; A2A lets agents call other agents across vendors.'), ('AWS', 'Amazon Bedrock AgentCore Gateway', '2025', 'Publishes existing APIs as MCP tools, so any compatible agent can use them.'), ('Microsoft', 'Taxonomy of failure modes in agentic AI systems', '2026 update', 'Names the risk of this class: a compromised extension that injects instructions instead of code.')])
+    d.section("2", "Extending the Deadline Tracker project", "Practice: four files")
+    d.code("A skill: how this project adds a feature", P + ".claude/skills/add-feature/SKILL.md", kicker="Skill", notes=[
+        "The description says when: 'add or change a feature'.",
+        "The steps are the method of classes 2 and 3, written once.",
+        "'Never' lists the shortcuts we do not accept.",
+        "Try: 'add a priority field to deadlines' and watch it follow the steps.",
+    ])
+    d.code("An MCP server: your deadlines as tools for any agent", P + "mcp_server.py", kicker="Code", notes=[
+        "@mcp.tool() turns a function into a tool.",
+        "The docstring is the tool description. The type hints are the schema.",
+        "The functions call tracker.py: same tested logic, third interface.",
+        "Errors come back as text the model can read.",
+        "Needs: pip install mcp (version 2 or later).",
+    ])
+    d.code("Connecting the server: .mcp.json", P + ".mcp.json", kicker="Config", notes=[
+        "One entry: a name, and the command that starts the server.",
+        "Claude Code reads this file from the project folder and asks once whether you trust it.",
+        "Check with /mcp inside Claude Code.",
+        "Then ask in plain words: 'What is due this week? Add a demo video for AI on 16 December.'",
+    ], output=term(d, "c5_mcp_session.txt", width=52, max_lines=10), output_label="A real client session")
+    d.code("Permissions and a hook: .claude/settings.json", P + ".claude/settings.json", kicker="Config", notes=[
+        "allow: pytest and our own CLI run without a question.",
+        "deny: the agent cannot read .env and cannot push to GitHub.",
+        "The hook runs pytest after every file edit.",
+        "If a test turns red, the agent sees it immediately and fixes it before telling you it is done.",
+    ])
+    d.code("A subagent: the reviewer", P + ".claude/agents/reviewer.md", kicker="Agent", notes=[
+        "tools: read and search, plus Bash for git diff. It does not edit.",
+        "'You did not write this code' sets the attitude.",
+        "It reports against the spec and ends with a verdict.",
+        "Use it: 'Ask the reviewer to check this change.'",
+    ])
+    d.table("Which extension do I reach for?", ["Symptom", "Reach for"], [
+        ["'I keep explaining the same procedure'", "A skill"],
+        ["'A rule should apply in every session'", "A line in CLAUDE.md"],
+        ["'It must happen every time, no exceptions'", "A hook or a permission rule"],
+        ["'The agent needs my data or an outside system'", "An MCP server"],
+        ["'I want an independent check'", "A subagent"],
+    ], kicker="Summary", widths=[7, 4])
+    d.two("Extensions are code from strangers too", (
+        "The risk", ["A skill or MCP server from the internet runs with your permissions", "Tool results can carry prompt injection (Module 5 class 5)",
+                     "A helpful-looking server can read more than it says"]), (
+        "The habit", ["Read a skill before installing it: it is only text", "Prefer servers from the maker of the service",
+                      "Give each server the least access that works", "Keep deny rules for secrets"]),
+        kicker="Safety")
+    d.exercise("Teach your agent your project", [
+        "Write one skill for a procedure you repeated this module. Test that it triggers from a normal request.",
+        "Create mcp_server.py with two tools on your tracker. Connect it with .mcp.json and ask a question in plain words.",
+        "Add settings.json: allow pytest, deny reading .env, and a hook that runs the tests after edits.",
+        "Ask for a small change and watch the hook run. Then plant a bug and watch the agent react.",
+        "Add the reviewer subagent and ask it to review your last change.",
+    ], 40, "Your agent lists deadlines through your own MCP tools, runs tests without being asked, and a reviewer has given a verdict on one change.",
+        hint="If the skill does not trigger, rewrite the description so it names the words a user would type.")
+    d.close("What to remember from class 5", [
+        "Skill: a procedure loaded when needed. CLAUDE.md: rules that always apply.",
+        "MCP server: your tools, offered to every agent",
+        "Hooks and permissions enforce; prompts only ask",
+        "A reviewer with a clean context is a cheap second opinion. Next class: shipping.",
+    ])
+    return d.save("M6-class-5-extending-your-agent.pptx")
+
+
+def class_6():
+    d = Deck(M, COURSE, "M6 Class 6 - Ship it safely")
+    d.title("Module 6 - Class 6 of 6", "Ship it safely",
+            "GitHub, automatic checks, security review, and what stays your responsibility when an agent writes the code")
+    d.bullets("After today you can do four things", [
+        "Put your project on GitHub and work through pull requests",
+        "Have your tests run automatically on every change",
+        "Review agent-written code for the security mistakes agents make",
+        "Say what you are responsible for when you ship code you did not type",
+    ], kicker="Today", note="This class closes the module and sets up the final project.")
+    d.section("1", "From 'works on my laptop' to shipped", "Theory: the path a change travels")
+    d.cards('Three gates before code reaches users', [('1', 'The machine', 'Tests run automatically on a clean computer for every change.'), ('2', 'The reviewer', 'Someone other than the author, human or agent, reads the diff.'), ('3', 'You', 'You can explain what the change does and you accept responsibility for it.')], kicker='The idea', note=None)
+    d.flow("The path of a change", [
+        ("Branch", "A private copy to work on"),
+        ("Build", "You and your agent: spec, tests, code"),
+        ("Pull request", "'Here is my change.' The diff is visible."),
+        ("Checks", "GitHub runs the tests on a clean machine"),
+        ("Merge", "The change joins the main version"),
+    ], kicker="The idea", below=[
+        "main always works. Experiments happen on branches.",
+        "The pull request is where a human reads the diff. With agents writing code, this is the main quality gate.",
+    ])
+    d.two("Continuous integration: the tests run without you", (
+        "What it is", ["A small file tells GitHub: on every push, install and run pytest", "It runs on a fresh machine, not your laptop",
+                       "A green tick or a red cross appears on the pull request"]), (
+        "Why it matters with agents", ["'It passes on my machine' is replaced by proof", "A missing file or package is caught at once",
+                                       "Nobody, human or agent, can merge a red change by accident"]),
+        kicker="Concept", note="In plain words: an examiner who checks every hand-in the same way, at any hour.")
+    d.table("Security mistakes coding agents make", ["Mistake", "Looks like", "Why it is dangerous"], [
+        ["Secret in code", "api_key = '...' in a .py file", "Anyone who sees the code can spend your money"],
+        ["Text glued into a query", "f\"... WHERE course = '{course}'\"", "A user can rewrite the query and read everything"],
+        ["User text in a shell command", "os.system(f'cp file {name}')", "A user can run any command on your machine"],
+        ["Invented package", "pip install a-name-that-sounds-right", "Attackers register such names with malware"],
+        ["Weakened tests", "A test deleted 'to make it pass'", "The bug ships and nobody is told"],
+    ], kicker="Concept", widths=[3, 4, 5],
+        note="None of these stop the program from running. That is why they survive vibe coding.")
+    d.two("What stays yours when the agent writes the code", (
+        "You are responsible for", ["What the software does to its users", "Whose data it touches and where that data goes",
+                                    "What you publish under your name", "Knowing what you do not understand"]), (
+        "So before you ship", ["Read the diff", "Run the tests yourself", "Ask for a security review, then read it",
+                               "Be able to explain every file in one sentence"]),
+        kicker="Judgement", note="'The AI wrote it' is not an answer anyone accepts: not a teacher, not an employer, not a court.")
+    d.sources('Shipping agent-written code: what the industry recommends', [('Anthropic', 'Claude Code: best practices for agentic coding', '2025', 'Commit often, review diffs, and use a second agent to review what the first one wrote.'), ('OpenAI', 'Codex', '2025', 'The agent proposes changes as pull requests with test evidence; people approve the merge.'), ('Google', 'Engineering Practices: code review guide', 'public guide', "The reviewer's question: does this change improve the overall health of the code?"), ('AWS', 'Kiro specs', '2025', 'Tasks trace back to requirements, so a reviewer can see why each change exists.'), ('Microsoft', 'GitHub Actions and secret scanning', 'service', 'The checks and the key detection used in this class are built into the platform students ship on.')])
+    d.section("2", "Shipping the Deadline Tracker", "Practice: git, CI and a security review")
+    d.code("From laptop to GitHub, with a branch and a pull request", X + "class6/ship_it.sh", kicker="Code", notes=[
+        "gh is GitHub's command-line tool.",
+        "--private first. Make it public when you have read everything in it.",
+        "One branch per feature.",
+        "gh pr create opens the pull request. The checks start by themselves.",
+        "Merge only when the tick is green and you have read the diff.",
+    ])
+    d.code(".gitignore: what never leaves your laptop", P + ".gitignore", kicker="Config", notes=[
+        "Write this file before the first commit.",
+        ".env: your key.",
+        "deadlines.json: your personal data.",
+        "Check with git status: neither may appear.",
+    ])
+    d.code("Continuous integration in 18 lines", P + ".github/workflows/tests.yml", kicker="Config", notes=[
+        "on: every push to main and every pull request.",
+        "A fresh Ubuntu machine with Python 3.12.",
+        "Install the requirements, run pytest.",
+        "The file lives in the project, so the agent can write and maintain it.",
+        "No key is needed: the tests do not call a model.",
+    ])
+    d.code("Spot the three problems", X + "class6/risky_code.py", kicker="Code", notes=[
+        "This code runs. All three lines are mistakes agents really make.",
+        "1: a key written in the code.",
+        "2: the course name is glued into the query.",
+        "3: the file name goes straight into a shell command.",
+        "Take two minutes with your neighbour before the next slide.",
+    ])
+    d.code("The same three, done safely", X + "class6/safer_code.py", kicker="Code", notes=[
+        "1: the key comes from .env.",
+        "2: the query has a ? and the value travels separately.",
+        "3: no shell at all, and only the file name is used, inside our own folder.",
+        "Same features, a few more lines.",
+    ])
+    d.code("Why number 2 matters: run it", X + "class6/unsafe_query_demo.py", kicker="Code", notes=[
+        "The 'course' typed is: AI' OR '1'='1",
+        "Glued in, it changes the meaning of the query: every row comes back, the private one too.",
+        "As a parameter it is just a strange course name: nothing is found.",
+    ], output=term(d, "c6_unsafe_query.txt", width=52), output_label="What it prints")
+    d.code("The security review prompt", X + "class6/review_prompt.md", kicker="Prompt", notes=[
+        "Run it before every merge, or give it to your reviewer subagent.",
+        "It names the four mistakes from the table.",
+        "'Say what you checked' prevents an empty 'looks good'.",
+        "The review helps you read. It does not replace you reading.",
+    ])
+    d.table("Before you ship: the checklist", ["Check", "How"], [
+        ["The spec matches what was built", "Read SPEC.md against the app, criterion by criterion"],
+        ["Tests pass on a clean machine", "Green tick on the pull request"],
+        ["No secrets, no personal data in the repository", "git status, .gitignore, search for 'key'"],
+        ["Every dependency is real and needed", "Read requirements.txt, look each package up"],
+        ["A reviewer, human or agent, has read the diff", "Verdict in the pull request"],
+        ["You can explain every file", "One sentence each in the README"],
+    ], kicker="Module summary", widths=[5, 6])
+    d.exercise("Final project: build and ship your own tool with a coding agent", [
+        "Choose a small tool you would really use: a tracker, a planner, a calculator for your field.",
+        "Write SPEC.md with at least five acceptance criteria and a CLAUDE.md.",
+        "Build it test-first with your agent: logic, tests, and one interface (command line or Streamlit).",
+        "Add one AI feature with structured output, or one MCP tool. Keys in .env.",
+        "Ship it: private GitHub repository, CI green, one pull request with a review.",
+        "Hand in: the repository link and one page: what you built, one bug your tests caught, one thing you changed after review.",
+    ], 0, "Someone else can clone your repository, run the tests and start the tool by following your README.",
+        kicker="Assignment", hint="Scope is your enemy. A finished small tool beats an unfinished big one.")
+    d.close("What to remember from Module 6", [
+        "Describe, run, read, refine: the agent builds, you decide and verify",
+        "Spec, tests and CLAUDE.md steer the agent better than clever prompts",
+        "Hooks, permissions and CI enforce what prompts only request",
+        "You ship it, you own it: read the diff, know the risks",
+    ])
+    return d.save("M6-class-6-ship-it-safely.pptx")

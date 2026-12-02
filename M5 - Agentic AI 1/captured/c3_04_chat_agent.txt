@@ -1,0 +1,4 @@
+StudyBuddy is ready. Type 'quit' to stop.
+you >   step 1: get_deadlines({'course': 'AI'}) -> Agent mini-project, due 2026-12-18
+bot > The only open deadline for AI is the Agent mini-project, due 2026-12-18.
+you > 

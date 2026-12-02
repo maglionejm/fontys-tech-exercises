@@ -1,0 +1,2 @@
+claude-haiku-5-5   score 3/3 | calls  7 | tokens in  4928 out  384 |  5.1s
+claude-sonnet-5-5  score 3/3 | calls  7 | tokens in  4824 out  335 |  6.5s

@@ -77,27 +77,54 @@ def class_1():
         "The reply is a list of blocks. Today all blocks are text. In class 2 a new kind appears.",
         "usage tells you what you paid for.",
     ], output=d.out("c1_01_first_call.txt", width=58))
+    d.recap('your first call', [
+        "Our program sent one question over the internet to a language model that runs on Anthropic's computers.",
+        'The model wrote its answer and stopped by itself when it was finished. That is what end_turn means.',
+        'With the answer came a receipt: 24 tokens read, 54 tokens written.',
+    ], 'Texting a very well-read stranger: you send one message, you get one reply, and the bill is attached.',
+        'Every chatbot and every agent is this one call, repeated. The rest of the module is what we build around it.',
+        words=[('API', 'a way for one program to ask another for something'), ('Token', 'a piece of a word; the unit you pay in')])
     d.two("Tokens: what goes in, what comes out, what you pay", (
         "Input tokens", ["Everything you send: system prompt, all messages, tool descriptions", "Counted again on every call",
                          "Example 1 sent 24"]), (
-        "Output tokens", ["Everything the model writes", "Cost more per token than input", "Example 1 received about 40"]),
+        "Output tokens", ["Everything the model writes", "Cost more per token than input", "Example 1 received 54"]),
         kicker="Concept", note="In plain words: you pay for reading and for writing, and writing is the expensive part.")
     d.code("Example 2: the system prompt gives the model a role", E + "c1_02_system_prompt.py", kicker="Code", notes=[
         "Same question, two system prompts, two different answers.",
         "The system prompt is where you say who the model is, how to answer and what never to do.",
         "The user message is the task. Keep the two apart.",
     ], output=d.out("c1_02_system_prompt.txt", max_lines=9, width=58))
+    d.recap('the system prompt', [
+        "We asked the same question twice: 'I have three deadlines this week. What should I do?'",
+        'The only thing we changed was the system prompt: once a strict coach, once a kind friend.',
+        "The advice was similar. The tone was not: direct orders from the coach, 'take a breath, you've got this' from the friend.",
+    ], 'Briefing an actor before the scene. Same script, different character, different performance.',
+        'The system prompt is how you turn a general model into your own assistant, with your tone and your rules.',
+        words=[('System prompt', 'standing instructions the model reads first')])
     d.code("Example 3: the model remembers nothing", E + "c1_03_memory.py", kicker="Code", notes=[
         "Each call starts from zero. The model has no memory between calls.",
         "A 'conversation' is our own list. We add every message and send the whole list each time.",
         "This is why long chats get slower and cost more: the list keeps growing. Class 4 deals with that.",
     ], output=d.out("c1_03_memory.txt", width=58))
+    d.recap('the model remembers nothing', [
+        "We told the model 'My name is Sam'. Then, in a separate call, we asked for the name. It did not know.",
+        "Next we kept both messages in one list and sent the whole list. Now it answered 'Sam'.",
+        'The model did not remember anything. We reminded it, by sending the conversation again.',
+    ], 'A colleague with no memory who reads the whole email thread from the top before every reply.',
+        'When a chat app seems to remember you, a program is resending the history. That costs tokens on every turn.',
+        words=[('History', 'our own list of all messages so far')])
     d.code("Example 4: three things a model alone cannot do", E + "c1_04_limits.py", kicker="Code", notes=[
         "No clock: it does not know today's date.",
         "No private data: it has never seen your timetable.",
         "No hands: it can write an email, it cannot send one.",
         "Good models say so. Weaker ones guess, which is worse.",
     ], output=d.out("c1_04_limits.txt", max_lines=12, width=58))
+    d.recap('three things a model cannot do', [
+        "We asked for today's date. The model said it cannot know: it has no clock.",
+        'We asked for our next deadline. It has never seen our timetable.',
+        'We asked it to email the professor. It wrote the text and said it cannot send it.',
+    ], 'A brilliant student in a room with no window, no phone and no calendar: can think and write, cannot look or act.',
+        'These three gaps are the reason agents exist. Next class we open the door by giving the model tools.')
     d.table("Every limit has the same cure: give the model a tool", ["Limit", "What the model says", "The tool that fixes it (class 2)"], [
         ["No clock", "'I can't know today's date'", "get_today()"],
         ["No private data", "'I don't have access to your schedule'", "get_deadlines(course)"],
@@ -174,12 +201,26 @@ def class_2():
         "The reply has a new kind of block: tool_use, with a name and an input.",
         "The model turned 'my AI course' into course = 'AI' by reading our description.",
     ], output=d.out("c2_01_tool_schema.txt"))
+    d.recap('the model asks for a tool', [
+        'We described one function to the model in words: its name, what it does and what input it needs.',
+        "We asked 'What is due in my AI course?'. The model did not answer the question.",
+        "It replied with a request instead: run get_deadlines with course = 'AI'. Nothing has run yet.",
+    ], 'A waiter who cannot cook. He reads the menu and writes an order for the kitchen.',
+        'The model never runs code. It only asks. Your program decides whether and how the request is carried out.',
+        words=[('Tool', 'a function the model may ask your program to run'), ('Schema', "the description of a tool's inputs")])
     d.code("Example 2: run the tool and send the result back", E + "c2_02_tool_roundtrip.py", kicker="Code", notes=[
         "get_deadlines(**request.input) is the moment our code runs.",
         "We append two messages: the model's request, then our tool_result.",
         "tool_use_id links the result to the request.",
         "The second call returns normal text. The model now knows the deadline.",
     ], output=d.out("c2_02_tool_roundtrip.txt", width=58))
+    d.recap('the full round trip', [
+        'The model asked for get_deadlines, as in example 1.',
+        "This time our own Python function ran and returned 'Paper on generative AI, due Friday 23:59'.",
+        'We sent that result back, and the model wrote a normal sentence with the real deadline in it.',
+    ], 'The kitchen cooks the order, and the waiter brings the plate to the table with a friendly sentence.',
+        'This is how a model gets facts it was never trained on: your code fetches them, the model puts them into words.',
+        words=[('Tool result', 'what our function returned, sent to the model')])
     d.bullets("What the message list looks like after one tool call", [
         ("user", ["'What is due in my AI course?'"]),
         ("assistant", ["tool_use: get_deadlines, input {'course': 'AI'}, id 'toolu_01...'"]),
@@ -192,11 +233,23 @@ def class_2():
         "The model picks the right tool per question, and picks none for 'Say hello'.",
         "It chooses from the descriptions alone.",
     ], output=d.out("c2_03_two_tools.txt", width=62))
+    d.recap('the model chooses', [
+        "We offered two tools: one for today's date, one for deadlines.",
+        "For 'What day is it?' the model asked for get_today. For 'What is due for AI?' it asked for get_deadlines.",
+        "For 'Say hello' it asked for nothing and simply answered.",
+    ], 'A handyman with a toolbox: looks at the job, picks the right tool, and leaves the box closed when none is needed.',
+        'The model chooses by reading your descriptions. A clear description is the difference between the right tool and the wrong one.')
     d.code("Example 4: typed inputs and exact results", E + "c2_04_calculator.py", kicker="Code", notes=[
         "The schema says a and b are numbers, so the model sends 48217, not '48,217'.",
         "Models are good at arithmetic, not guaranteed. A function is guaranteed.",
         "Rule of thumb: if code can do it exactly, make it a tool.",
     ], output=d.out("c2_04_calculator.txt", width=58))
+    d.recap('a calculator tool', [
+        'We asked for 48,217 times 3,906.',
+        'The model did not do the sum itself. It asked our multiply function, and passed both numbers as clean numbers.',
+        'Python calculated, and the model reported the result: 188,335,602.',
+    ], 'A good writer who reaches for a calculator instead of doing long multiplication in their head.',
+        'Language models are built for language, not for exact arithmetic. Let code do what code does perfectly.')
     d.table("Good tool descriptions answer three questions", ["Question", "Weak", "Better"], [
         ["What does it do?", "'Gets data'", "'Return the student's open deadlines for one course'"],
         ["When should it be used?", "(nothing)", "'Use for any question about what is due or when'"],

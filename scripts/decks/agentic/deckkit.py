@@ -699,6 +699,53 @@ class Deck:
             auto += "The output on the slide was captured from a real run in December 2026; wording differs from run to run. "
         return self._say(s, auto + (say or ""))
 
+    # ---- recap of an example ----------------------------------------------
+    def recap(self, title, steps, like, why, words=(), kicker="In plain words", say=None):
+        """The slide after an example: what happened step by step, an everyday comparison, why it matters,
+        and the new words. Written for someone who has never programmed."""
+        assert 2 <= len(steps) <= 4 and all(len(t) <= 190 for t in steps), f"{title}: 2 to 4 steps of at most 190 characters"
+        assert len(like) <= 185 and len(why) <= 185, f"{title}: comparison and reason must fit their panels"
+        assert len(words) <= 3 and all(len(a) + len(b) <= 78 for a, b in words), f"{title}: at most 3 short word definitions"
+        s = self._slide()
+        y = self._header(s, kicker, "What you just saw: " + title)
+        lw = Inches(7.3)
+        h = Inches(4.75)
+        _rect(s, MARGIN, y, lw, h, PANEL)
+        _text(s, MARGIN + Inches(0.3), y + Inches(0.2), lw, Inches(0.3), "STEP BY STEP", 10, ACCENT, bold=True)
+        step = int((h - Inches(0.75)) / len(steps))
+        for i, line in enumerate(steps):
+            ty = y + Inches(0.6) + i * step
+            dot = s.shapes.add_shape(MSO_SHAPE.OVAL, int(MARGIN + Inches(0.3)), int(ty + step // 2 - Inches(0.2)), int(Inches(0.4)),
+                                     int(Inches(0.4)))
+            _fill(dot, ACCENT)
+            _text(s, MARGIN + Inches(0.3), ty + step // 2 - Inches(0.2), Inches(0.4), Inches(0.4), str(i + 1), 13, WHITE, bold=True,
+                  align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
+            _text(s, MARGIN + Inches(0.95), ty, lw - Inches(1.2), step, line, 13.5, TEXT, anchor=MSO_ANCHOR.MIDDLE)
+        rx = MARGIN + lw + Inches(0.35)
+        rw = CONTENT_W - lw - Inches(0.35)
+        gap = Inches(0.15)
+        wh = Inches(0.5 + 0.36 * len(words)) if words else 0
+        ph = int((h - wh - gap * (2 if words else 1)) / 2)
+        for k, (label, body, col) in enumerate((("THINK OF IT AS", like, SUN), ("WHY IT MATTERS", why, MINT))):
+            py = y + k * (ph + gap)
+            _rect(s, rx, py, rw, ph, PANEL2)
+            _rect(s, rx, py, Inches(0.07), ph, col)
+            _text(s, rx + Inches(0.28), py + Inches(0.14), rw - Inches(0.4), Inches(0.25), label, 9.5, col, bold=True)
+            _text(s, rx + Inches(0.28), py + Inches(0.44), rw - Inches(0.45), ph - Inches(0.5), body, 12.5 if len(words) > 1 else 14, TEXT)
+        if words:
+            wy = y + 2 * (ph + gap)
+            _text(s, rx, wy + Inches(0.02), rw, Inches(0.25), "NEW WORDS", 9.5, ACCENT, bold=True)
+            box = _box(s, rx, wy + Inches(0.32), rw, wh - Inches(0.32))
+            for k, (term, meaning) in enumerate(words):
+                p = box.text_frame.paragraphs[0] if k == 0 else box.text_frame.add_paragraph()
+                p.space_after = Pt(3)
+                for part, col, bold in ((term, WHITE, True), ("  " + meaning, MUTED, False)):
+                    r = p.add_run()
+                    r.text = part
+                    r.font.name, r.font.size, r.font.bold = SANS, Pt(11), bold
+                    r.font.color.rgb = col
+        return self._say(s, say)
+
     # ---- exercise ----------------------------------------------------------
     def exercise(self, title, tasks, minutes, done_when, kicker="Your turn", hint=None, say=None):
         s = self._slide()

@@ -66,6 +66,12 @@ def class_4():
         "The model is called only when the user presses the button.",
         "plan_week returns a list of days. The page only displays it.",
     ])
+    d.recap('a web page on the same logic', [
+        'app.py draws a page with a form, a counter and a table. Streamlit turns these few Python lines into a web page.',
+        'When you press Add, the page calls the same tracker.add that the command line uses.',
+        'A wrong input shows the error from tracker.py in red. The page has no rules of its own.',
+    ], 'A second waiter in the same restaurant: a new way to order, the same kitchen.',
+        'Because the rules were kept apart in class 2, a new interface took about 30 lines and the existing tests still protect it.')
     d.code("ai_helper.py: the one place that talks to a model", P + "ai_helper.py", kicker="Code", notes=[
         "Structured output, exactly as in Module 5 class 5.",
         "PLAN says: a list of days, each with day, focus and hours.",
@@ -80,6 +86,12 @@ def class_4():
         "It is a proposal. The student decides.",
         "Run it twice and the wording changes. The structure does not.",
     ])
+    d.recap('the AI week planner', [
+        'One function sends the open deadlines to a model and asks for a study plan of at most 2 hours a day.',
+        'The answer comes back as fields: day, focus, hours. The page only displays them.',
+        'The plan starts with the campaign plan, because that deadline comes first.',
+    ], 'Asking a study adviser for a proposal: you get a timetable to consider, and you decide.',
+        'Dates and days left are calculated by code. The model is used only where judgement helps, and its answer has a fixed shape.')
     d.code("Checking the page without clicking: a headless test", text=term(d, "c4_app_test.txt", width=74), label="streamlit.testing AppTest",
            kicker="Run", notes=[
         "Streamlit can run a page in a test and press its buttons.",
@@ -88,6 +100,13 @@ def class_4():
         "The AI button produced 5 plan lines.",
         "Ask your agent: 'write an AppTest for the add form'.",
     ])
+    d.recap('testing the page without clicking', [
+        'A test program opened the page without a browser.',
+        'It filled in the form, pressed Add and read what the page showed: 3 open deadlines became 4.',
+        'It sent an empty task and saw the error message. Then it pressed the AI button and counted 5 plan lines.',
+    ], 'A robot that walks through your shop every night and tries every door.',
+        'Clicking through a page by hand after every change is the first thing people skip. An automatic check does not get tired.',
+        words=[('Headless', 'running a page without a browser window')])
     d.table("Prompts that keep the agent inside the lines", ["You want", "Say"], [
         ["A new page element", "'In app.py only. Use tracker.py functions; do not add logic to the page.'"],
         ["An AI feature", "'Put the model call in ai_helper.py. Return structured data. No key in code.'"],
@@ -179,6 +198,12 @@ def class_5():
         "'Never' lists the shortcuts we do not accept.",
         "Try: 'add a priority field to deadlines' and watch it follow the steps.",
     ])
+    d.recap('a skill', [
+        'A skill is a short text file with a description and a numbered method.',
+        "When your request matches the description, 'add or change a feature', the agent loads the file and follows the steps.",
+        'Here the steps are our own way of working: spec, tests first, code, tests green, summary.',
+    ], 'The recipe card a kitchen keeps for a dish it makes often, so every cook makes it the same way.',
+        'You stop repeating the method in every prompt. The agent works your way even when you forget to ask.')
     d.code("An MCP server: your deadlines as tools for any agent", P + "mcp_server.py", kicker="Code", notes=[
         "@mcp.tool() turns a function into a tool.",
         "The docstring is the tool description. The type hints are the schema.",
@@ -192,18 +217,38 @@ def class_5():
         "Check with /mcp inside Claude Code.",
         "Then ask in plain words: 'What is due this week? Add a demo video for AI on 16 December.'",
     ], output=term(d, "c5_mcp_session.txt", width=52, max_lines=10), output_label="A real client session")
+    d.recap('an MCP server', [
+        'mcp_server.py offers two of our tracker functions as tools: list the deadlines and add one.',
+        'One entry in .mcp.json tells Claude Code how to start it.',
+        "In the recorded session a client found both tools, added a deadline, and was refused the date 'next week' by our own rule.",
+    ], 'A wall socket: build the plug once, and every device that follows the standard can use it.',
+        'The Module 5 tools worked only inside our own program. With MCP, any compatible agent can use them, with the same tested rules.',
+        words=[('MCP', 'a standard for connecting tools to AI agents')])
     d.code("Permissions and a hook: .claude/settings.json", P + ".claude/settings.json", kicker="Config", notes=[
         "allow: pytest and our own CLI run without a question.",
         "deny: the agent cannot read .env and cannot push to GitHub.",
         "The hook runs pytest after every file edit.",
         "If a test turns red, the agent sees it immediately and fixes it before telling you it is done.",
     ])
+    d.recap('permissions and a hook', [
+        'allow: the agent may run the tests and our own program without asking each time.',
+        'deny: it can never read the file with your key, and never push to GitHub.',
+        'The hook runs the tests automatically after every file the agent edits.',
+    ], "A new employee's access card: some doors open, some stay locked, and every finished task is inspected.",
+        "You do not have to watch every step. The limits and the check are enforced by the tool, not by the agent's good intentions.",
+        words=[('Hook', 'a command that runs by itself at a fixed moment')])
     d.code("A subagent: the reviewer", P + ".claude/agents/reviewer.md", kicker="Agent", notes=[
         "tools: read and search, plus Bash for git diff. It does not edit.",
         "'You did not write this code' sets the attitude.",
         "It reports against the spec and ends with a verdict.",
         "Use it: 'Ask the reviewer to check this change.'",
     ])
+    d.recap('the reviewer subagent', [
+        'A second agent with one job: review a change against the spec.',
+        'It can read files and look at what changed. It cannot edit anything.',
+        'It starts fresh, without the conversation in which the code was written, and ends with a verdict.',
+    ], 'The colleague who proofreads your report: they did not write it, so they see what you missed.',
+        'The agent that wrote the code tends to approve it. A separate reviewer with fewer rights gives a more honest check.')
     d.table("Which extension do I reach for?", ["Symptom", "Reach for"], [
         ["'I keep explaining the same procedure'", "A skill"],
         ["'A rule should apply in every session'", "A line in CLAUDE.md"],
@@ -293,12 +338,25 @@ def class_6():
         "gh pr create opens the pull request. The checks start by themselves.",
         "Merge only when the tick is green and you have read the diff.",
     ])
+    d.recap('from laptop to GitHub', [
+        'We put the project on GitHub as a private repository.',
+        'A new feature is built on a branch: a separate line of work that does not disturb the main version.',
+        'A pull request proposes to merge the branch. Automatic checks run, you read the changes, then you merge.',
+    ], 'Writing in a copy of a shared document and asking for approval before it replaces the original.',
+        'The main version always works, and every change passes a moment where a machine and a person look at it.',
+        words=[('Branch', 'a separate line of work'), ('Pull request', 'a proposal to merge a branch, with review')])
     d.code(".gitignore: what never leaves your laptop", P + ".gitignore", kicker="Config", notes=[
         "Write this file before the first commit.",
         ".env: your key.",
         "deadlines.json: your personal data.",
         "Check with git status: neither may appear.",
     ])
+    d.recap('the .gitignore file', [
+        'A list of files that Git must never save or upload.',
+        '.env holds your API key. deadlines.json holds your personal data. Both stay on your laptop.',
+        'git status confirms it: neither file shows up.',
+    ], "The 'do not pack' list when you move house: passport and wallet stay in your own bag.",
+        'A key that reaches GitHub must be treated as stolen, and Git keeps old versions. Prevent it before the first commit.')
     d.code("Continuous integration in 18 lines", P + ".github/workflows/tests.yml", kicker="Config", notes=[
         "on: every push to main and every pull request.",
         "A fresh Ubuntu machine with Python 3.12.",
@@ -306,6 +364,13 @@ def class_6():
         "The file lives in the project, so the agent can write and maintain it.",
         "No key is needed: the tests do not call a model.",
     ])
+    d.recap('continuous integration', [
+        'A small file tells GitHub: on every push and every pull request, start a clean computer.',
+        'That computer installs the project and runs pytest.',
+        'A green tick or a red cross appears next to your change.',
+    ], 'A machine at the factory gate that tests every product before it leaves, not only when someone remembers.',
+        "'It works on my laptop' is no longer the standard. The same tests run for everyone, every time.",
+        words=[('CI', 'automatic checks that run on every change')])
     d.code("Spot the three problems", X + "class6/risky_code.py", kicker="Code", notes=[
         "This code runs. All three lines are mistakes agents really make.",
         "1: a key written in the code.",
@@ -324,12 +389,25 @@ def class_6():
         "Glued in, it changes the meaning of the query: every row comes back, the private one too.",
         "As a parameter it is just a strange course name: nothing is found.",
     ], output=term(d, "c6_unsafe_query.txt", width=52), output_label="What it prints")
+    d.recap('three security mistakes', [
+        'A key written in the code travels with the code to everyone who gets a copy.',
+        "Text typed by a user was glued into a database question. A crafted 'course name' returned every row, the private one too.",
+        'In the safe version the value travels separately from the question, and the same input found nothing.',
+    ], "A form where someone writes 'and give me everyone's file' in the name field, and the clerk obeys.",
+        'The risky code ran without errors. Security mistakes do not show when you try the normal case. You have to look for them.',
+        words=[('Injection', 'user input that ends up being run as a command')])
     d.code("The security review prompt", X + "class6/review_prompt.md", kicker="Prompt", notes=[
         "Run it before every merge, or give it to your reviewer subagent.",
         "It names the four mistakes from the table.",
         "'Say what you checked' prevents an empty 'looks good'.",
         "The review helps you read. It does not replace you reading.",
     ])
+    d.recap('the security review prompt', [
+        'Before saving a change, we ask the agent to read the difference as a security reviewer.',
+        'It checks four named things: secrets, user input, new packages and weakened tests.',
+        'For each finding it gives the file, the line and the smallest fix. If it finds nothing, it must say what it checked.',
+    ], 'The security check at an airport: a fixed list, applied to every bag.',
+        "A named checklist finds more than 'is this safe?'. It supports your own reading of the code. It does not replace it.")
     d.section('4', 'Your turn', 'The shipping checklist and the final project')
     d.table("Before you ship: the checklist", ["Check", "How"], [
         ["The spec matches what was built", "Read SPEC.md against the app, criterion by criterion"],

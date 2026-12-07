@@ -105,6 +105,13 @@ def class_1():
         "Cause: dates are stored as text, and '02-...' sorts before '11-...'.",
         "The agent never noticed, because its own two examples happened to sort correctly.",
     ])
+    d.recap('your first vibe-coded program', [
+        'We described the tool we wanted in plain language: what the user types and what should happen. No code.',
+        'The agent wrote 29 lines of Python and showed two examples that worked.',
+        'We tried it with our own three deadlines. It ran without an error, and listed January 2027 before December 2026.',
+    ], "A contractor who hands over the keys and says 'all done'. You still open the taps yourself.",
+        'Code that runs is not the same as code that is right. The agent tests what it thinks of. You test what you need.',
+        words=[('Vibe coding', 'you describe software in words; an agent writes it')])
     d.two("'It runs' and 'it is right' are different claims", (
         "What the agent checked", ["The program starts", "Its own two examples printed something plausible", "No error message"]), (
         "What only you can check", ["Is this what I meant by 'soonest first'?", "What happens with my real data?",
@@ -116,6 +123,13 @@ def class_1():
         "git restore . throws away a change you do not like.",
         "With checkpoints you can let the agent try bold things.",
     ])
+    d.recap('Git as an undo button', [
+        'git commit saves a snapshot of the whole project at a moment when it works.',
+        'After the agent changes something, git diff shows exactly which lines are different.',
+        'If you do not like the change, git restore . puts everything back to the last snapshot.',
+    ], 'A save point in a video game: try the risky jump, and if it goes wrong, reload.',
+        'An agent can change many files in seconds. With snapshots, a bad change costs you one command instead of an evening.',
+        words=[('Commit', 'a saved snapshot of your project'), ('Diff', 'the lines that changed since the snapshot')])
     d.section('4', 'Your turn', 'Common mistakes, then build version 1')
     d.two("Common mistakes on day one", (
         "With the agent", ["One giant prompt for the whole app", "Pressing yes without reading the permission request",
@@ -202,17 +216,36 @@ def class_2():
         "Out of scope stops the agent from 'helpfully' adding a web page.",
         "The constraint 'logic in tracker.py, no printing' matters in classes 3 to 5.",
     ])
+    d.recap('the spec', [
+        'One page in plain language: the goal, the user and three features.',
+        "Five acceptance criteria. Each one can be checked with yes or no, such as 'January 2027 is listed after December 2026'.",
+        'A list of what not to build, so the agent does not add things nobody asked for.',
+    ], 'The brief you give an architect before any drawing is made: what the house is for, and what it must not have.',
+        "The class 1 bug happened because nobody had said what 'soonest first' means. The spec says it before the code exists.",
+        words=[('Acceptance criterion', "a checkable sentence that defines 'done'")])
     d.code("CLAUDE.md: standing instructions for every session", P + "CLAUDE.md", kicker="Context", notes=[
         "Commands: how to run and test, so the agent does not guess.",
         "Rules: the decisions you do not want reopened.",
         "Style: short functions, ask before adding packages.",
         "When the agent repeats a mistake, add a line here.",
     ])
+    d.recap('CLAUDE.md', [
+        'A short file in the project folder that the coding agent reads at the start of every session.',
+        'It lists how to run and test the project, the rules that are already decided, and the style we want.',
+        'We write it once, and stop repeating ourselves in every prompt.',
+    ], 'The house rules on the wall for a new flatmate: where things go, and what we never do here.',
+        "An agent starts every session knowing nothing about your project. This file is how yesterday's decisions reach today.")
     d.code("The planning prompt", X + "class2/plan_mode_prompt.md", kicker="Prompt", notes=[
         "'Do not write any code yet' is the important sentence.",
         "Point 3 invites the agent to find holes in your spec. It usually finds one.",
         "You approve, then it builds.",
     ])
+    d.recap('plan before code', [
+        'We asked the agent to read the spec and tell us its plan: which files, which functions, and what is unclear.',
+        'It was told not to write any code yet and to wait for our OK.',
+        'We read the plan, correct it where needed, and only then let it build.',
+    ], 'Asking for a sketch and a quote before the work starts.',
+        'Reading a ten-line plan takes a minute. Reading 200 lines of wrong code takes an hour. Catch misunderstandings early.')
     d.code("tracker.py, part 1: load, save, add", P + "tracker.py", kicker="Code", lines=(1, 23), notes=[
         "No print anywhere: these functions return values.",
         "date.fromisoformat(due) refuses anything that is not YYYY-MM-DD.",
@@ -224,6 +257,12 @@ def class_2():
         "open_items sorts by the due text. With YYYY-MM-DD, text order is date order.",
         "mark_done refuses a task that does not exist.",
     ])
+    d.recap('tracker.py, the logic', [
+        'One file holds all the rules about deadlines: add, list, days left, mark as done.',
+        'It refuses a date that is not written as YYYY-MM-DD, so the class 1 bug cannot come back.',
+        'It never prints anything. Values go in, values come out.',
+    ], 'The kitchen of a restaurant: all the cooking happens here, and it does not matter who takes the order.',
+        'Rules kept in one place are tested once and reused by a command line, a web page and an agent, as the next classes show.')
     d.code("cli.py: the interface only talks and calls tracker.py", P + "cli.py", kicker="Code", notes=[
         "argparse turns typed words into commands.",
         "All decisions happen in tracker.py.",
@@ -236,6 +275,13 @@ def class_2():
         "A done task disappears from the list.",
         "Three acceptance criteria checked by hand. Next class: by machine.",
     ])
+    d.recap('the command line, checked against the spec', [
+        'cli.py only reads what you type, calls tracker.py and prints the result.',
+        'We added January 2027 and December 2026. December is now listed first.',
+        'We typed a date the Dutch way, 18-12-2026. It was refused with a reason, and nothing was saved.',
+        'We marked a task as done, and it left the list.',
+    ], 'Walking through a new house with the snag list and ticking off every item.',
+        'Each line of the spec became something we could try and see. That is what acceptance criteria are for.')
     d.section('4', 'Your turn', 'Common mistakes, then rebuild from a spec')
     d.two("Common mistakes with specs", (
         "In the spec", ["Describing the code instead of the behaviour", "No 'out of scope': the agent keeps adding",
@@ -323,18 +369,38 @@ def class_3():
         "E shows the difference: we got 'Exam resit', we expected 'Agent mini-project'.",
         "This is evidence you can paste to the agent.",
     ])
+    d.recap('a failing test', [
+        'We wrote one expectation as code: December 2026 must come before January 2027.',
+        'pytest ran version 1 against it and reported F, for failed.',
+        "The report shows the exact line and the difference: we expected 'Agent mini-project' first and got 'Exam resit'.",
+    ], 'A smoke detector: it does not put out the fire, it tells you clearly and at once that there is one.',
+        "A failing test is proof of a bug that you can hand to the agent. It is far more useful than 'it does not work'.",
+        words=[('Test', 'a small program that checks one expectation'), ('pytest', 'the tool that runs the tests and reports')])
     d.code("The debugging prompt", X + "class3/debug_prompt.md", kicker="Prompt", notes=[
         "'Do not change the test' closes the easy way out.",
         "Cause before fix: you must understand it.",
         "It links the bug to a line of the spec.",
         "Typical answer: 'Dates are compared as text; 02-01-2027 sorts before 18-12-2026. Store dates as YYYY-MM-DD.'",
     ])
+    d.recap('the debugging prompt', [
+        "We paste the failing test output and close the easy way out: 'Do not change the test'.",
+        'The agent must first explain the cause in plain words and propose the smallest fix.',
+        'Only after we approve does it change the code and run the tests again.',
+    ], 'A doctor who gives the diagnosis before writing the prescription.',
+        'If the agent fixes without explaining, you end up with code you do not understand. Cause first keeps you in charge.')
     d.code("The test-first prompt for a new feature", X + "class3/tdd_prompt.md", kicker="Prompt", notes=[
         "Steps 1 and 2: tests first, and proof that they fail.",
         "Step 3: only then the code.",
         "'Do not touch any other function' keeps the change small.",
         "You can watch red turn to green.",
     ])
+    d.recap('tests first', [
+        'For a new feature we ask for the tests before the code.',
+        'The agent must show that the new tests fail. That proves they really check something.',
+        'Then it writes the feature and shows the same tests passing.',
+    ], 'Writing the exam questions before teaching the lesson: you know exactly what success looks like.',
+        'An agent that writes code and tests together can make both agree and both be wrong. Tests first prevents that.',
+        words=[('Red, green', 'tests fail first, then pass after the change')])
     d.code("The acceptance criteria as tests, part 1", P + "tests/test_tracker.py", kicker="Code", lines=(1, 24), notes=[
         "sample() builds the same two deadlines for every test.",
         "The first test is the class 1 bug, now with correct dates.",
@@ -351,6 +417,12 @@ def class_3():
         "From now on, 'done' has a definition.",
         "Run this after every change the agent makes. In class 5 a hook will do it for you.",
     ])
+    d.recap('the spec as tests', [
+        'Every acceptance criterion from the spec became one or more tests.',
+        'pytest ran all eight checks in 0.03 seconds and printed eight dots: all passed.',
+        "The tests use a fixed 'today' and a throwaway folder, so the result is the same on every run and no real data is touched.",
+    ], 'The checklist a pilot runs before every flight: fast, always the same, nothing forgotten.',
+        "From now on 'done' means 'the tests are green'. Let the agent change anything; within a second you know if something broke.")
     d.table("What to paste when you ask for a fix", ["Give the agent", "Example"], [
         ["What you did", "python cli.py add AI Paper 18-12-2026"],
         ["What you saw", "The full output or error, copied, not retyped"],

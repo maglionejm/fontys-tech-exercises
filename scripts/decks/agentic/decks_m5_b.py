@@ -63,6 +63,14 @@ def class_3():
         "All results go back in one user message, then the loop repeats.",
         "Falling out of the for loop means the step limit was hit.",
     ])
+    d.recap('the agent loop', [
+        'run_agent calls the model and looks at the reply.',
+        'If the model asks for tools, the loop runs them, sends the results back and calls the model again.',
+        'If the model answers in plain text, the loop stops and returns that answer.',
+        'If this takes more than six rounds, the loop stops anyway.',
+    ], 'A cook working through a dish: taste, decide the next step, do it, taste again, until it is ready or time is up.',
+        'These few lines are the whole engine of an agent. Every agent product has a loop like this inside.',
+        words=[('Loop', 'code that repeats until a condition is met'), ('Step limit', 'the maximum number of rounds')])
     d.code("Our tools for the rest of the module: studybuddy.py", E + "studybuddy.py", kicker="Code", lines=(1, 18), notes=[
         "Three plain functions and their descriptions.",
         "get_today is fixed to Monday 7 December 2026 so that everyone in class gets the same answers.",
@@ -74,6 +82,13 @@ def class_3():
         "Step 2: it used both results as inputs for the third tool.",
         "Then it stopped by itself and answered.",
     ], output=d.out("c3_01_loop.txt"))
+    d.recap('one question, three tool calls', [
+        'We asked: how many days are left for my Marketing campaign plan?',
+        "Round 1: the model asked for today's date and for the Marketing deadlines, both at once.",
+        'Round 2: with both dates in hand, it asked for the number of days between them. The tool said 4.',
+        'Round 3: it had everything it needed, so it answered. Nobody told it which steps to take.',
+    ], "An assistant who checks the calendar, then the planner, then counts the days, before saying 'four'.",
+        'This is the moment a chatbot becomes an agent: the model decides the steps and the loop carries them out.')
     d.bullets("Reading a trace: what did the agent do, and why?", [
         ("step 1: get_today() -> 2026-12-07, Monday", ["It needs today's date before it can count days."]),
         ("step 1: get_deadlines('Marketing') -> Campaign plan, due 2026-12-11; Peer review, ...", ["Same step: the two lookups do not depend on each other."]),
@@ -85,12 +100,25 @@ def class_3():
         "With 6 it finishes in 3 model calls.",
         "Tokens in: 609 for one call, 2,373 for three. Every step resends the whole history.",
     ], output=d.out("c3_02_step_limit.txt", max_lines=13))
+    d.recap('a step limit', [
+        'Same question, run twice.',
+        'Allowed one round, the agent fetched the dates and was cut off before it could answer.',
+        'Allowed six rounds, it finished in three.',
+        'One round read 609 tokens. Three rounds read 2,373, because each round resends everything so far.',
+    ], 'A taxi meter with a maximum fare: the ride ends at the limit, wherever you are.',
+        'A confused agent can go round in circles, and every round costs money. A limit caps the bill.')
     d.code("Example 3: a tool fails, the model fixes its request", E + "c3_03_errors.py", kicker="Code", notes=[
         "The model asked for 'Artificial Intelligence'. Our function raised ValueError.",
         "The loop sent the error text back instead of crashing.",
         "The model read 'Known: AI, Marketing' and tried again with 'AI'.",
         "Good error messages are instructions for the model.",
     ], output=d.out("c3_03_errors.txt"))
+    d.recap('a tool fails', [
+        "The student said 'Artificial Intelligence'. Our tool only knows the course as 'AI', so it raised an error.",
+        "The loop did not crash. It sent the error text to the model: 'Unknown course. Known: AI, Marketing'.",
+        "The model read it, tried again with 'AI' and got the deadline.",
+    ], "A web form that says 'the postcode needs four digits and two letters' instead of 'invalid'. You fix it and resubmit.",
+        'Agents recover from mistakes when the error tells them what to do. Write error messages as instructions.')
     d.two("Write errors for the model, not for yourself", (
         "Unhelpful", ["'Error'", "'KeyError: Artificial Intelligence'", "A 40-line Python traceback",
                       "Nothing at all (the tool returns an empty string)"]), (
@@ -102,6 +130,12 @@ def class_3():
         "Each question is a fresh run: this version has no memory between questions.",
         "Exercise idea: keep a history, as in class 1.",
     ], output=d.out("c3_04_chat_agent.txt", max_lines=5))
+    d.recap('an agent you can chat with', [
+        'The program waits for you to type a question.',
+        'Each question is handed to run_agent, which uses the tools and prints the answer.',
+        "Then it waits again, until you type 'quit'.",
+    ], 'A help desk window: one question, one answer, next please. It does not remember the previous visitor.',
+        'A few lines around the loop turn it into something a person can use. Memory is the topic of the next class.')
     d.two('You wrote the loop. The SDK also ships one.', ("What the SDK's tool runner does", ["Builds the tool description from your function's signature and docstring", 'Calls the model, runs the tools, sends the results, repeats', 'About ten lines instead of forty', 'In a recorded run: the same route and the same answer as the hand-written loop']), ('What no library decides for you', ['Which tools to offer', 'What to refuse', 'When to stop', 'What to measure and how to test']), kicker='Code', note='Writing the loop once by hand is how you learn what the library hides. Notebook 01 shows both side by side.')
     d.part('Notebook 01: the same question answered three ways', 'Notebook', 'M5 - Agentic AI 1/01-from-prompts-to-harnesses.ipynb', ['Ask a question about this repository with a bare prompt, a careful prompt, and a loop with two file tools', 'Watch only the loop produce a fact you can check, and see what that costs in tokens', "Replace your loop with the SDK's tool runner and compare", 'Do the exercises at the end: they are part of this class'], [('39', 'input tokens for the bare prompt: no fact'), ('115', 'for the careful prompt: still no fact'), ('4,113', 'for the loop with tools, in 3 model calls: the fact, with its source')], 45)
     d.section('4', 'Your turn', 'Common mistakes, then extend StudyBuddy')
@@ -175,17 +209,31 @@ def class_4():
     d.sources('Context and memory are now an engineering discipline', [('Anthropic', 'Effective context engineering for AI agents', '2025', "Aim for the smallest set of high-signal tokens. Recall gets worse as the window fills: 'context rot'."), ('OpenAI', 'Agents SDK: sessions', '2025', 'Conversation history is stored and trimmed by a session object, so the application controls what is resent.'), ('Google', 'Agents (whitepaper)', '2024', 'Data stores give an agent knowledge beyond its training data: the retrieval pattern as a tool.'), ('AWS', 'Amazon Bedrock AgentCore Memory', '2025', 'Short-term session memory plus long-term strategies: semantic facts, summaries and user preferences.'), ('Microsoft', 'GraphRAG', '2024', 'Retrieval over a knowledge graph built from the documents, for questions that span many passages.')])
     d.section("3", "Memory and knowledge in code", "Practice: four small programs")
     d.code("Example 1: the context grows with every turn", E + "c4_01_tokens.py", kicker="Code", notes=[
-        "Four short turns: 25, 93, 159, 241 input tokens.",
+        "Four short turns: 25, 88, 154, 175 input tokens.",
         "Each call resends all earlier turns.",
         "count_tokens tells you the size of the next call before you pay for it.",
         "In an agent, tool results grow the list even faster.",
     ], output=d.out("c4_01_tokens.txt"))
+    d.recap('the context grows', [
+        'We asked for four study tips, one per turn, in one conversation.',
+        'The first call sent 25 tokens. The fourth sent 175, although every question was equally short.',
+        'The difference is the history: all earlier questions and answers travel along each time.',
+        'count_tokens told us the size of the next call, 187 tokens, before we paid for it.',
+    ], 'A snowball rolling downhill: every turn adds a layer, and you carry the whole ball on each call.',
+        'The context window is limited and every token in it is paid for. Long conversations need housekeeping.',
+        words=[('Context window', 'everything the model can read in one call')])
     d.code("Example 2: long-term memory is a file and two tools", E + "c4_02_notes_memory.py", kicker="Code", notes=[
         "save_note and read_notes are ordinary tools.",
         "Session 1 and 2 are separate runs. They share only notes.json.",
         "The system prompt tells the agent when to save and when to read.",
         "Open notes.json: you can read and correct what the agent 'knows' about you.",
     ], output=d.out("c4_02_notes_memory.txt", max_lines=9))
+    d.recap('memory in a file', [
+        "Session 1: the student said 'I study best in the morning and I hate group work'. The agent saved two notes in a file.",
+        'Session 2 was a completely new run. The model itself remembered nothing.',
+        'Asked when to plan study blocks, the agent first read its notes and then advised mornings.',
+    ], "A doctor who reads your file before you walk in. The memory is in the file, not in the doctor's head.",
+        'Long-term memory in agents is ordinary storage plus tools to read and write it. You can open the file and correct it.')
     d.two("What should an agent remember?", (
         "Worth saving", ["Lasting preferences: 'prefers mornings'", "Stable facts: programme, year, language",
                          "Decisions made: 'we agreed on 2 hours a day'"]), (
@@ -198,12 +246,25 @@ def class_4():
         "The agent wrote the query itself, twice, with different words.",
         "The answer cites its section: [resit].",
     ], output=d.out("c4_03_search_tool.txt", max_lines=7))
+    d.recap('a search tool', [
+        'The question was about a resit mark. The model was never trained on our course guide.',
+        'It wrote its own search words and called the search tool.',
+        'The tool returned the resit section. The model answered from it, 8.0 and not 9, and named the section it used.',
+    ], 'An open-book exam: you do not memorise the rules, you look them up and quote the page.',
+        'This is how an agent answers from your documents instead of from memory, and shows where the answer came from.',
+        words=[('Retrieval', 'finding the right text before answering')])
     d.code("Example 4: summarise the old part of a long history", E + "c4_04_trim_history.py", kicker="Code", notes=[
         "compact() keeps the last two messages and replaces the rest with a two-sentence summary.",
         "8 messages become 4.",
         "The exam date survived. 'Prefers mornings' is still there because it was recent.",
         "Risk: the summary can drop a detail. Decide what must never be lost and save it as a note.",
     ], output=d.out("c4_04_trim_history.txt"))
+    d.recap('summarising old history', [
+        'We had a conversation of eight messages.',
+        'compact() asked the model to summarise the six oldest in two sentences, and kept the last two as they were.',
+        'Eight messages became four, and the model could still say that the exam is on 18 December.',
+    ], 'Meeting minutes: you do not replay the whole meeting, you read the summary and carry on.',
+        'Summarising keeps long conversations affordable. The price: a summary can drop a detail, so save what must not be lost.')
     d.table("Which tool for which problem?", ["Problem", "Technique", "Cost"], [
         ["The chat is getting long", "Summarise old turns (example 4)", "One extra call; details can be lost"],
         ["The agent should know me next week", "Notes file with save and read tools (example 2)", "A file to manage and protect"],

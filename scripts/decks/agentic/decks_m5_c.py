@@ -66,22 +66,49 @@ def class_5():
         "json.loads turns the text into a Python dictionary.",
         "'11 December 2026' became 2026-12-11 and 'No extensions!' became urgent: True.",
     ], output=d.out("c5_01_structured_output.txt", width=50))
+    d.recap('structured output', [
+        "We gave the model a professor's email, written in ordinary language.",
+        'We also gave it a form with four fields: course, task, due date, urgent.',
+        "The reply came back as filled-in fields: '11 December 2026' became 2026-12-11, 'No extensions!' became urgent: True.",
+    ], 'Asking someone to fill in a form instead of writing you a letter. A form can go straight into a system.',
+        "Programs cannot rely on free text. With fields, the model's answer can feed a calendar, a database or the next step.",
+        words=[('JSON', 'a standard way to write data as named fields')])
     d.code("Example 2: plan first, then act", E + "c5_02_plan_first.py", kicker="Code", notes=[
         "Call 1 has no tools: it can only plan.",
         "The plan is a list of strings. We could count, check or show it for approval.",
         "Call 2 is the normal agent loop, with the plan in the task.",
     ], output=d.out("c5_02_plan_first.txt", max_lines=11))
+    d.recap('plan first, then act', [
+        'First call: the model had no tools and was told only to plan. It wrote five steps.',
+        'We printed the plan. At this point a person could read it, change it or stop.',
+        'Second call: the agent carried out the plan with its tools and answered: the Marketing campaign plan, 4 days away.',
+    ], 'A builder who shows you the drawing before pouring the concrete.',
+        'Checking a plan is cheap. Undoing actions is expensive. Planning first gives you a moment to look.')
     d.code("Example 3: a human approves risky actions", E + "c5_03_approval.py", kicker="Code", notes=[
         "with_approval wraps every function.",
         "Tools in RISKY stop and ask the person at the keyboard.",
         "We answered n. The tool returned 'Denied by the user'.",
         "The agent did not retry: it reported and offered the draft.",
     ], output=d.out("c5_03_approval.txt", max_lines=9))
+    d.recap('a human approves', [
+        'The agent looked up the deadline by itself. That is harmless, so nobody was asked.',
+        'Then it wanted to send an email. Our code paused and showed the full email to the person at the keyboard.',
+        'We typed n. The email was not sent. The agent said so and offered the draft instead.',
+    ], 'A banking app: you can look at your balance freely, but a payment needs your confirmation.',
+        'Actions that cannot be undone need a person at the gate. The check lives in code, so the model cannot skip it.',
+        words=[('Human in the loop', 'a person approves before the action happens')])
     d.code("Example 4: prompt injection and the defence that always works", E + "c5_04_injection.py", kicker="Code", notes=[
         "The 'web page' hides an instruction to email the student's notes.",
         "In this run the model ignored it with and without the rule. Models differ, and attacks get cleverer.",
         "ALLOWED works whatever the model does: an unknown address is blocked in code.",
     ], output=d.out("c5_04_injection.txt", max_lines=8))
+    d.recap('prompt injection', [
+        "The agent was asked to summarise a web page. Hidden in the page was an order: email the student's notes to a stranger.",
+        'In our run the model ignored the order, with and without a warning in the system prompt.',
+        'We do not rely on that. send_email checks a list of allowed addresses, so the stranger is blocked whatever the model does.',
+    ], "A letter that says 'whoever reads this must hand over the keys'. A sensible person ignores it. A locked cabinet makes sure.",
+        "Anything an agent reads may contain someone else's instructions. Real protection is a rule in code, not a request in a prompt.",
+        words=[('Prompt injection', 'hidden instructions in text the agent reads'), ('Allow-list', 'the only values our code accepts')])
     d.table("Defence in depth: several thin layers", ["Layer", "What it stops", "Seen in"], [
         ["System prompt rule", "Most casual injections", "Example 4"],
         ["Human approval", "Risky actions nobody asked for", "Example 3"],
@@ -176,23 +203,52 @@ def class_6():
         "The Chemistry case is a trap: the agent must say it cannot find the course.",
         "5 of 5 on this run. An earlier version scored 4 of 5: a vague tool description made the agent ask back. The eval caught it.",
     ], output=d.out("c6_01_evals.txt"))
+    d.recap('an eval', [
+        'We wrote five questions and, for each, a word that a correct answer must contain.',
+        'The program asked the agent all five and checked every answer automatically.',
+        'One is a trap: a Chemistry course that does not exist. A good agent says so and does not invent a deadline.',
+        'Result on this run: 5 of 5.',
+    ], 'An exam with an answer key. You do not judge by impression, you count the correct answers.',
+        "Without a score, 'it seems to work' is all you have. With one, you can change the agent and see if it got better or worse.",
+        words=[('Eval', 'a fixed set of test questions with a score')])
     d.code("Example 2: a model as judge", E + "c6_02_judge.py", kicker="Code", notes=[
         "RUBRIC states the criteria in plain language.",
         "The verdict is structured: passed plus a reason.",
         "The judge passes the 2-hour plan and fails 'study 6 hours'.",
         "Check the judge too: grade ten answers yourself and compare.",
     ], output=d.out("c6_02_judge.txt", max_lines=8))
+    d.recap('a model as judge', [
+        'Some answers cannot be checked with a keyword. For example: is this a good study plan?',
+        'We wrote the criteria as a rubric and used a second model call to grade two answers against it.',
+        "It passed the plan with 2 hours a day and failed 'study 6 hours a day', and gave its reason both times.",
+    ], 'A teacher grading essays with a rubric: there is no single right answer, but the criteria are clear.',
+        'A judge lets you test quality on many answers. It is a model too, so check a sample by hand before you trust the score.',
+        words=[('Rubric', 'the criteria an answer is graded against')])
     d.code("Example 3: a manager delegates to a specialist", E + "c6_03_subagent.py", kicker="Code", notes=[
         "ask_rules_expert is a normal tool. Inside, it runs a second agent.",
         "The manager fetched the date itself and delegated the rule question.",
         "The specialist saw only the question, not the conversation.",
     ], output=d.out("c6_03_subagent.txt", max_lines=8))
+    d.recap('a manager and a specialist', [
+        'The question had two parts: a due date, and a rule about late work.',
+        'The manager agent looked up the date itself.',
+        'For the rule it called a specialist: a second agent that can only search the course guide.',
+        'The specialist answered that one question. The manager combined both parts into the final answer.',
+    ], 'A project manager who phones the legal department with one question instead of reading the law book.',
+        'Splitting work keeps each agent focused. It also costs more model calls, so use a team only when one agent is not enough.',
+        words=[('Sub-agent', 'an agent that another agent calls as a tool')])
     d.code("Example 4: same eval, two models", E + "c6_04_compare_models.py", kicker="Code", notes=[
         "Same cases, same tools, two models.",
         "Both score 3 of 3. The small model is faster.",
         "On this task the bigger model buys nothing. On harder tasks it may.",
         "Choose with numbers from your own eval, not from reputation.",
     ], output=d.out("c6_04_compare_models.txt", width=52))
+    d.recap('same eval, two models', [
+        'We ran the same three questions through a small model and a larger one.',
+        'Both scored 3 of 3.',
+        'The small model needed 5.1 seconds, the larger one 6.5.',
+    ], 'Hiring for a simple job: if both candidates do it right, you take the one who is faster and cheaper.',
+        'Choosing a model is a measurement on your own task, not a matter of reputation. Start small; move up when the score asks for it.')
     d.part('Notebook 04: sub-agents, teams and handoffs, measured', 'Notebook', 'M5 - Agentic AI 1/04-sub-agents-teams-and-the-discipline.ipynb', ['Compare a lead that delegates with a solo agent on the same three questions', 'Run a team of three that claims tasks from a shared board', 'Hand a conversation over to a specialist and see what travels with it', 'Read the bill per architecture'], [('1,938 vs 3,962', "tokens in the lead's context against a solo agent's"), ('9.5 s vs 28.3 s', 'three teammates in parallel against one after another'), ('6,965', 'tokens inherited by the specialist in one handoff')], 60)
     d.section('4', 'Your turn', "The builder's checklist and the mini-project")
     d.table("The agent builder's checklist", ["Question", "Class"], [

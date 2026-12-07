@@ -118,7 +118,7 @@ Sixteen decks, each in the `slides/` folder of the module it teaches:
 | Module | Decks | Structure |
 |---|---|---|
 | [M2 - Machine Learning](M2%20-%20Machine%20Learning/slides/) | 4, one per session | theory chapter (MIT 6.390, Andrew Ng's courses, Harvard CS109A, attributed on the slides), then practice on the Titanic |
-| [M5 - Agentic AI 1](M5%20-%20Agentic%20AI%201/slides/) | 6, one per class | four chapters with an agenda: the big picture (numbers, history, real cases, a video), how it works, hands-on code read from runnable files, your turn |
+| [M5 - Agentic AI 1](M5%20-%20Agentic%20AI%201/slides/) | 6, one per class | four chapters with an agenda: the big picture (numbers, history, real cases, a video), how it works, hands-on code read from runnable files with a plain-language recap after each example, your turn |
 | [M6 - Agentic AI 2](M6%20-%20Agentic%20AI%202/slides/) | 6, one per class | the same, around one project built with a coding agent |
 
 All decks are **generated** from Python in [`scripts/decks/`](scripts/decks/); every number and every output box comes from an executed notebook or a real run. Rebuild them with `make decks`.

@@ -69,6 +69,7 @@ jobs:
                     "03-building-a-harness" "04-sub-agents-teams-and-the-discipline"; do
             scripts/run_notebooks.sh "M5 - Agentic AI 1/$nb.ipynb"
           done
+          scripts/run_notebooks.sh "M5 - Agentic AI 1/final-project/agent-final-project.ipynb"
       - name: Skipped (no ANTHROPIC_API_KEY secret)
         if: env.ANTHROPIC_API_KEY == ''
         run: |

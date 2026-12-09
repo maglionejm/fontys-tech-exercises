@@ -6,7 +6,7 @@
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-1E5EF3.svg)](requirements.txt)
 [![License: MIT](https://img.shields.io/badge/license-MIT-0A2540.svg)](LICENSE)
 
-A hands-on Python course for learning data analytics, machine learning, natural language processing, generative AI, AI agents and building software with coding agents, from zero. Six modules, fifteen notebooks, sixteen teaching decks, and one guiding principle: **keep it simple**. Every notebook balances short theory blocks with immediate practice, explains every technical term the first time it appears, and ends with exercises plus worked solutions.
+A hands-on Python course for learning data analytics, machine learning, natural language processing, generative AI, AI agents and building software with coding agents, from zero. Six modules, sixteen notebooks, sixteen teaching decks, and one guiding principle: **keep it simple**. Every notebook balances short theory blocks with immediate practice, explains every technical term the first time it appears, and ends with exercises plus worked solutions.
 
 The notebooks run **in Google Colab with one click** or **locally**, and all datasets load automatically from public sources. Modules 1 to 4 need no accounts and no API keys; the agent modules (M5 and M6) call real language models and need your own Anthropic API key.
 
@@ -86,6 +86,8 @@ The final project of the Generative AI module is a paper, not a notebook: 1,500 
 
 From a single model call to an agent, in six classes, for beginners. One running example, StudyBuddy (a study assistant), gains one ability per class: a role, tools, the agent loop, memory and a searchable course guide, guardrails with a human in charge, and an eval. Each class is one deck in [`slides/`](M5%20-%20Agentic%20AI%201/slides/), every piece of code on a slide is a runnable file in [`examples/`](M5%20-%20Agentic%20AI%201/examples/), and classes 3 to 6 each include one of the four notebooks listed below. Needs an Anthropic API key in the environment. See the [module README](M5%20-%20Agentic%20AI%201/README.md).
 
+The module closes with the course's third final project, [build your own agent](M5%20-%20Agentic%20AI%201/final-project/README.md): each student designs a small agent for a job of their own, with at least three tools, a guarded risky action, an eval and one measured improvement, in a [starter notebook](M5%20-%20Agentic%20AI%201/final-project/agent-final-project.ipynb) that ships the loop, the approval gate, the eval function and a worked example. One-page [guidelines](M5%20-%20Agentic%20AI%201/final-project/guidelines.pdf).
+
 ### M6 - Agentic AI 2
 
 Building real software by directing a coding agent ("vibe coding", done responsibly), in six practical classes. Students build and ship one product, a Deadline Tracker: a first script from one prompt, a spec and project memory, tests that catch the bug the agent missed, a web page with one AI feature, their own skill, MCP server, hook and reviewer subagent, and finally GitHub with automatic checks and a security review. Class 5 includes the two Claude Code labs listed below. Decks in [`slides/`](M6%20-%20Agentic%20AI%202/slides/), the finished project in [`deadline-tracker/`](M6%20-%20Agentic%20AI%202/deadline-tracker/). See the [module README](M6%20-%20Agentic%20AI%202/README.md).
@@ -109,7 +111,7 @@ Four notebooks are required parts of *Agentic AI 1* and two labs of *Agentic AI 
 | 3 | [Building a harness](M5%20-%20Agentic%20AI%201/03-building-a-harness.ipynb) | The `harness/` package: the agent loop and its stop conditions, hooks and permissions on real behaviour, the five workflow patterns, an eval suite over three harness configurations with trap cases, traces and the bill, evals in CI | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/maglionejm/fontys-tech-exercises/blob/main/M5%20-%20Agentic%20AI%201/03-building-a-harness.ipynb) |
 | 4 | [Sub-agents, teams and the discipline](M5%20-%20Agentic%20AI%201/04-sub-agents-teams-and-the-discipline.ipynb) | A lead that delegates to fresh workers versus a solo agent, orchestrator versus lead, a task board with a team of agents, handoffs, the failure modes measured on real usage, and the working discipline; plus the Claude Code lab on subagents, agent teams, hooks and permissions | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/maglionejm/fontys-tech-exercises/blob/main/M5%20-%20Agentic%20AI%201/04-sub-agents-teams-and-the-discipline.ipynb) |
 
-Recommended order: M1, then M2, then M3, each top to bottom. M1 notebook 1, all of M2 and most of M3 use the same Titanic dataset, so concepts carry over naturally. The M3 project assumes M2; the M4 paper closes the Generative AI module. M5 (Agentic AI 1) and M6 (Agentic AI 2) are taken in order after M4.
+Recommended order: M1, then M2, then M3, each top to bottom. M1 notebook 1, all of M2 and most of M3 use the same Titanic dataset, so concepts carry over naturally. The M3 project assumes M2; the M4 paper closes the Generative AI module and the M5 project closes Agentic AI 1. M5 (Agentic AI 1) and M6 (Agentic AI 2) are taken in order after M4.
 
 ## Teaching decks
 
@@ -169,7 +171,7 @@ fontys-tech-exercises/
 ├── M3 - ML Architectures and Deployment/  3 notebooks
 ├── M3 - Natural Language Processing/      final project 1: starter notebook, guidelines.pdf, data/
 ├── M4 - Generative AI/                    1 notebook (RAG basics) + final project 2: paper brief, guidelines.pdf, template
-├── M5 - Agentic AI 1/                     slides/ (6 decks), examples/, captured/, 4 notebooks with harness/, evals/, tests/
+├── M5 - Agentic AI 1/                     slides/ (6 decks), examples/, captured/, 4 notebooks with harness/, evals/, tests/, final-project/ (final project 3)
 ├── M6 - Agentic AI 2/                     slides/ (6 decks), examples/ per class, deadline-tracker/, lab/ (2 Claude Code labs)
 ├── docs/                                  the course site (GitHub Pages)
 ├── scripts/                               maintainer code: notebook checks, and decks/ (the deck builders)

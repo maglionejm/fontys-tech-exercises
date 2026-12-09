@@ -13,6 +13,10 @@ Each class is one deck in `slides/`, in four chapters with an agenda: the big pi
 | 5 Plans, structure, guardrails | `M5-class-5-plans-structure-guardrails.pptx` | `c5_01` to `c5_04` |
 | 6 Evals and teams of agents | `M5-class-6-evals-and-teams.pptx` | `c6_01` to `c6_04` |
 
+## Final project: build your own agent
+
+The module closes with an individual project in [`final-project/`](final-project/): each student designs a small agent for a job of their own choice, gives it at least three tools, keeps a human in charge of its risky action, tests it with an eval, improves it once and reports what they found. The [starter notebook](final-project/agent-final-project.ipynb) ships the agent loop, the approval gate, the eval function and a complete worked example; the [brief](final-project/README.md) has the requirements, the 100-point rubric and the hand-in rules, and [`guidelines.pdf`](final-project/guidelines.pdf) is the same on one page.
+
 ## Running the code
 
 ```bash

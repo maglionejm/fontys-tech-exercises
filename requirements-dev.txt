@@ -2,9 +2,9 @@
 # decks, and linting. Students never need this file.
 -r requirements.txt
 nbformat>=5.11.1
-nbconvert>=7.17.2
+nbconvert>=7.18.0
 ipykernel>=7.4.0
 httpx>=0.29.0
 python-pptx>=1.0.2
-ruff>=0.17.6
+ruff>=0.17.8
 pytest>=9.2.0
